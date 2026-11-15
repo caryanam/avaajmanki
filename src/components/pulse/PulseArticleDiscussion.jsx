@@ -26,6 +26,7 @@ import EmojiPicker, { Theme, EmojiStyle } from 'emoji-picker-react';
 import avatarSilhouette from '../../assets/home/avatar-silhouette.jpg';
 import { useAuth } from '../../context/AuthContext.jsx';
 import { useToast } from '../../context/ToastContext.jsx';
+import { useTheme } from '../../context/ThemeContext.jsx';
 import { apiClient } from '../../services/apiClient.js';
 import { apiCommentService } from '../../services/apiCommentService.js';
 import { getMediaUrl } from '../../config/env.js';
@@ -134,6 +135,7 @@ export function PulseArticleDiscussion({
 }) {
   const { currentUser } = useAuth();
   const { addToast } = useToast();
+  const { theme } = useTheme?.() || {};
 
   // Filter & Sort State
   const [activeTab, setActiveTab] = useState('TOP'); // 'TOP' | 'LATEST' | 'MOST_LIKED'
@@ -1374,7 +1376,7 @@ export function PulseArticleDiscussion({
                   <EmojiPicker
                     onEmojiClick={handleEmojiSelect}
                     autoFocusSearch={false}
-                    theme={Theme.LIGHT}
+                    theme={theme === 'dark' ? Theme.DARK : Theme.LIGHT}
                     emojiStyle={EmojiStyle.NATIVE}
                     lazyLoadEmojis={true}
                     width={320}

@@ -52,4 +52,51 @@
   /* Navigation Heights & Player Offsets */
   --mobile-nav-height: 64px;
   --player-offset: 0px;
+
+  /* Semantic Theme Tokens — Light Mode (Default) */
+  --bg-page: #FBF9FC;
+  --bg-surface: #FFFFFF;
+  --bg-surface-elevated: #FFFFFF;
+  --bg-surface-soft: #F8F5F4;
+  --text-main: #111A36;
+  --text-muted: #64748B;
+  --text-dim: #94A3B8;
+  --border-main: #E2E8F0;
+  --border-subtle: #F1F5F9;
+  --input-bg: #FFFFFF;
+  --header-bg: rgba(255, 255, 255, 0.94);
+  --header-border: #F1F5F9;
+}
+
+/* ==========================================================================
+   Dark Theme System Tokens
+   Palette: Page #0E131F | Card #182032 | Primary Text #F1F5F9 | Borders #26334D
+   ========================================================================== */
+[data-theme="dark"] {
+  --swiss-coffee: #1F2942;
+  --eclipse: #F1F5F9;
+  --zorba: #94A3B8;
+  --hurricane: #7A8CA8;
+  --soft-white: #141C2C;
+  --pure-white: #182032;
+  --border-light: #26334D;
+  --border-hover: #3E4F70;
+
+  /* Semantic Theme Tokens — Dark Mode */
+  --bg-page: #0E131F;
+  --bg-surface: #182032;
+  --bg-surface-elevated: #1F2942;
+  --bg-surface-soft: #141C2C;
+  --text-main: #F1F5F9;
+  --text-muted: #94A3B8;
+  --text-dim: #64748B;
+  --border-main: #26334D;
+  --border-subtle: #1E283D;
+  --input-bg: #141C2C;
+  --header-bg: rgba(14, 19, 31, 0.95);
+  --header-border: #26334D;
+
+  --shadow-soft: 0 8px 24px rgba(0, 0, 0, 0.40);
+  --shadow-medium: 0 12px 32px rgba(0, 0, 0, 0.50);
+  --shadow-subtle: 0 2px 8px rgba(0, 0, 0, 0.30);
 }

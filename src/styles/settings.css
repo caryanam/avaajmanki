@@ -865,3 +865,92 @@
     padding: 16px;
   }
 }
+
+/* ==========================================================================
+   DARK THEME SPECIFIC OVERRIDES FOR SETTINGS
+   ========================================================================== */
+[data-theme="dark"] .settings-hero-card {
+  background: #182032;
+  border-color: #26334D;
+}
+
+[data-theme="dark"] .settings-hero-lower {
+  background: #182032;
+}
+
+[data-theme="dark"] .settings-hero-title {
+  color: #F1F5F9;
+}
+
+[data-theme="dark"] .settings-hero-subtitle {
+  color: #94A3B8;
+}
+
+[data-theme="dark"] .settings-nav-card {
+  background: #182032;
+  border-color: #26334D;
+}
+
+[data-theme="dark"] .settings-nav-item {
+  color: #94A3B8;
+}
+
+[data-theme="dark"] .settings-nav-item:hover {
+  background: #1F2942;
+  color: #F1F5F9;
+}
+
+[data-theme="dark"] .settings-nav-item.active {
+  background: rgba(225, 29, 72, 0.18);
+  color: #FB7185;
+}
+
+[data-theme="dark"] .settings-card,
+[data-theme="dark"] .settings-side-card {
+  background: #182032;
+  border-color: #26334D;
+  color: #F1F5F9;
+}
+
+[data-theme="dark"] .settings-section-title,
+[data-theme="dark"] .settings-heading,
+[data-theme="dark"] .settings-label {
+  color: #F1F5F9;
+}
+
+[data-theme="dark"] .settings-helper-text,
+[data-theme="dark"] .settings-desc,
+[data-theme="dark"] .settings-field-hint {
+  color: #94A3B8;
+}
+
+[data-theme="dark"] .settings-input,
+[data-theme="dark"] .settings-textarea,
+[data-theme="dark"] .settings-select {
+  background: #131A29;
+  border-color: #26334D;
+  color: #F1F5F9;
+}
+
+[data-theme="dark"] .settings-input:focus,
+[data-theme="dark"] .settings-textarea:focus,
+[data-theme="dark"] .settings-select:focus {
+  border-color: #FF6B9D;
+  outline: none;
+}
+
+[data-theme="dark"] .settings-input::placeholder,
+[data-theme="dark"] .settings-textarea::placeholder {
+  color: #64748B;
+}
+
+[data-theme="dark"] .settings-row-divider {
+  border-color: #26334D;
+}
+
+[data-theme="dark"] .settings-modal-card {
+  background: #182032;
+  border: 1px solid #26334D;
+  color: #F1F5F9;
+}
+

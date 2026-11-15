@@ -1,5 +1,6 @@
 import React from 'react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { ThemeProvider } from './context/ThemeContext.jsx';
 import { ToastProvider } from './context/ToastContext.jsx';
 import { AuthProvider } from './context/AuthContext.jsx';
 import { LanguageProvider } from './context/LanguageContext.jsx';
@@ -27,7 +28,8 @@ const queryClient = new QueryClient({
 export default function App() {
   return (
     <QueryClientProvider client={queryClient}>
-      <ToastProvider>
+      <ThemeProvider>
+        <ToastProvider>
         <AuthProvider>
           <LanguageProvider>
             <MoodMusicProvider>
@@ -51,6 +53,7 @@ export default function App() {
           </LanguageProvider>
         </AuthProvider>
       </ToastProvider>
-    </QueryClientProvider>
-  );
+    </ThemeProvider>
+  </QueryClientProvider>
+);
 }

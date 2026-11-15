@@ -1062,3 +1062,385 @@
     grid-template-columns: repeat(2, 1fr);
   }
 }
+
+/* Base styles for extracted elements */
+.profile-comment-on-title {
+  color: #0F172A;
+}
+
+.profile-topic-item-title {
+  color: #0F172A;
+}
+
+.profile-topic-item-desc {
+  color: #64748B;
+}
+
+/* ==========================================================================
+   DARK THEME SPECIFIC OVERRIDES FOR PROFILE
+   ========================================================================== */
+
+/* 1. Profile Hero Section */
+[data-theme="dark"] .profile-hero-card {
+  background: #182032 !important;
+  border-color: #26334D !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3) !important;
+}
+
+[data-theme="dark"] .profile-hero-lower {
+  background: #182032 !important;
+}
+
+[data-theme="dark"] .profile-cover-curve-svg path {
+  fill: #182032 !important;
+}
+
+[data-theme="dark"] .profile-avatar-img,
+[data-theme="dark"] .profile-avatar-fallback {
+  border-color: #182032 !important;
+  background: #141C2C !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4) !important;
+}
+
+[data-theme="dark"] .profile-camera-badge-btn {
+  background: #1F2942 !important;
+  border-color: #182032 !important;
+  color: #F1F5F9 !important;
+}
+
+[data-theme="dark"] .profile-camera-badge-btn:hover {
+  background: #E11D48 !important;
+}
+
+[data-theme="dark"] .profile-display-name {
+  color: #F1F5F9 !important;
+}
+
+[data-theme="dark"] .profile-handle {
+  color: #94A3B8 !important;
+}
+
+[data-theme="dark"] .profile-bio-text {
+  color: #CBD5E1 !important;
+}
+
+[data-theme="dark"] .profile-edit-btn {
+  background: #141C2C !important;
+  border-color: #26334D !important;
+  color: #F1F5F9 !important;
+}
+
+[data-theme="dark"] .profile-edit-btn:hover {
+  background: #1F2942 !important;
+  border-color: #FF6B9D !important;
+  color: #FF6B9D !important;
+}
+
+/* 2. Profile Statistics Shelf */
+[data-theme="dark"] .profile-stats-card {
+  background: transparent !important;
+  border-color: #26334D !important;
+}
+
+[data-theme="dark"] .profile-stat-value {
+  color: #F1F5F9 !important;
+}
+
+[data-theme="dark"] .profile-stat-label {
+  color: #94A3B8 !important;
+}
+
+[data-theme="dark"] .profile-stat-col:nth-child(2) svg,
+[data-theme="dark"] .profile-stat-col:nth-child(4) svg {
+  color: #94A3B8 !important;
+}
+
+/* 3. Five Activity Navigation Tabs */
+[data-theme="dark"] .profile-tabs-bar {
+  background: #182032 !important;
+  border-color: #26334D !important;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25) !important;
+}
+
+[data-theme="dark"] .profile-tab-button {
+  color: #94A3B8 !important;
+  background: transparent !important;
+}
+
+[data-theme="dark"] .profile-tab-button:hover {
+  color: #F1F5F9 !important;
+  background: #1F2942 !important;
+}
+
+[data-theme="dark"] .profile-tab-button.active {
+  color: #FFFFFF !important;
+  background: #E11D48 !important;
+}
+
+/* 4. Profile Post Cards */
+[data-theme="dark"] .profile-post-card {
+  background: #182032 !important;
+  border-color: #26334D !important;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25) !important;
+  color: #F1F5F9 !important;
+}
+
+[data-theme="dark"] .profile-post-card:hover {
+  border-color: #384A6E !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35) !important;
+}
+
+[data-theme="dark"] .profile-post-author-name {
+  color: #F1F5F9 !important;
+}
+
+[data-theme="dark"] .profile-post-author-handle {
+  color: #94A3B8 !important;
+}
+
+[data-theme="dark"] .profile-post-bullet {
+  color: #475569 !important;
+}
+
+[data-theme="dark"] .profile-post-time {
+  color: #64748B !important;
+}
+
+[data-theme="dark"] .profile-post-dots-btn {
+  color: #64748B !important;
+}
+
+[data-theme="dark"] .profile-post-dots-btn:hover {
+  background: #1F2942 !important;
+  color: #F1F5F9 !important;
+}
+
+[data-theme="dark"] .profile-post-topic-tag {
+  background: rgba(225, 29, 72, 0.18) !important;
+  color: #FDA4AF !important;
+  border: 1px solid rgba(225, 29, 72, 0.28) !important;
+}
+
+[data-theme="dark"] .profile-post-text-content {
+  color: #E2E8F0 !important;
+}
+
+[data-theme="dark"] .profile-post-image-side {
+  background: #141C2C !important;
+  border-color: #26334D !important;
+}
+
+[data-theme="dark"] .profile-post-footer {
+  border-top-color: #26334D !important;
+  color: #94A3B8 !important;
+}
+
+[data-theme="dark"] .profile-post-action-btn {
+  color: #94A3B8 !important;
+}
+
+[data-theme="dark"] .profile-post-action-btn:hover {
+  background: #1F2942 !important;
+  color: #F1F5F9 !important;
+}
+
+[data-theme="dark"] .profile-post-action-btn.liked {
+  color: #E11D48 !important;
+}
+
+[data-theme="dark"] .profile-post-action-btn.saved {
+  color: #38BDF8 !important;
+}
+
+[data-theme="dark"] .profile-post-dropdown-menu {
+  background: #182032 !important;
+  border-color: #26334D !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45) !important;
+}
+
+[data-theme="dark"] .profile-post-dropdown-item {
+  color: #E2E8F0 !important;
+}
+
+[data-theme="dark"] .profile-post-dropdown-item:hover {
+  background: #1F2942 !important;
+  color: #F1F5F9 !important;
+}
+
+[data-theme="dark"] .profile-post-dropdown-item.danger {
+  color: #F87171 !important;
+}
+
+[data-theme="dark"] .profile-post-dropdown-item.danger:hover {
+  background: rgba(239, 68, 68, 0.15) !important;
+  color: #FCA5A5 !important;
+}
+
+[data-theme="dark"] .profile-comment-on-title {
+  color: #F1F5F9 !important;
+}
+
+[data-theme="dark"] .profile-comment-on-meta {
+  color: #94A3B8 !important;
+}
+
+[data-theme="dark"] .profile-topic-item-title {
+  color: #F1F5F9 !important;
+}
+
+[data-theme="dark"] .profile-topic-item-desc {
+  color: #94A3B8 !important;
+}
+
+/* 5. Right Sidebar Panels (About Me, My Top Topics, Recent Activity) */
+[data-theme="dark"] .profile-panel-card {
+  background: #182032 !important;
+  border-color: #26334D !important;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25) !important;
+  color: #F1F5F9 !important;
+}
+
+[data-theme="dark"] .profile-panel-title {
+  color: #F1F5F9 !important;
+}
+
+[data-theme="dark"] .profile-panel-action-btn {
+  color: #FF6B9D !important;
+}
+
+[data-theme="dark"] .profile-panel-action-btn:hover {
+  background: rgba(255, 107, 157, 0.12) !important;
+}
+
+[data-theme="dark"] .profile-panel-bio-content {
+  color: #CBD5E1 !important;
+}
+
+/* My Top Topics */
+[data-theme="dark"] .profile-top-topic-item {
+  background: #141C2C !important;
+  border-color: #26334D !important;
+}
+
+[data-theme="dark"] .profile-top-topic-item:hover {
+  background: #1F2942 !important;
+  border-color: #FF6B9D !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3) !important;
+}
+
+[data-theme="dark"] .profile-top-topic-title {
+  color: #F1F5F9 !important;
+}
+
+[data-theme="dark"] .profile-top-topic-posts {
+  color: #94A3B8 !important;
+}
+
+[data-theme="dark"] .profile-top-topic-icon-wrap {
+  background: rgba(255, 255, 255, 0.08) !important;
+}
+
+/* Recent Activity */
+[data-theme="dark"] .profile-activity-item:hover {
+  background: #1F2942 !important;
+}
+
+[data-theme="dark"] .profile-activity-action-title {
+  color: #F1F5F9 !important;
+}
+
+[data-theme="dark"] .profile-activity-quote {
+  color: #94A3B8 !important;
+}
+
+[data-theme="dark"] .profile-activity-time {
+  color: #64748B !important;
+}
+
+[data-theme="dark"] .profile-activity-icon-wrap {
+  background: rgba(255, 255, 255, 0.08) !important;
+}
+
+/* 6. Empty States & Panel Empty States */
+[data-theme="dark"] .profile-empty-state-box {
+  background: #182032 !important;
+  border-color: #26334D !important;
+  color: #94A3B8 !important;
+}
+
+[data-theme="dark"] .profile-empty-title {
+  color: #F1F5F9 !important;
+}
+
+[data-theme="dark"] .profile-empty-desc {
+  color: #94A3B8 !important;
+}
+
+[data-theme="dark"] .profile-panel-empty-state {
+  background: #141C2C !important;
+  border-color: #26334D !important;
+  color: #94A3B8 !important;
+}
+
+/* 7. Modals: Edit Profile & Confirmation Dialogs */
+[data-theme="dark"] .profile-modal-backdrop {
+  background: rgba(5, 8, 15, 0.7) !important;
+}
+
+[data-theme="dark"] .profile-modal-card {
+  background: #182032 !important;
+  border: 1px solid #26334D !important;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6) !important;
+  color: #F1F5F9 !important;
+}
+
+[data-theme="dark"] .profile-modal-title {
+  color: #F1F5F9 !important;
+}
+
+[data-theme="dark"] .profile-modal-close-btn {
+  color: #94A3B8 !important;
+}
+
+[data-theme="dark"] .profile-modal-close-btn:hover {
+  background: #1F2942 !important;
+  color: #F1F5F9 !important;
+}
+
+[data-theme="dark"] .profile-modal-label {
+  color: #E2E8F0 !important;
+}
+
+[data-theme="dark"] .profile-modal-input,
+[data-theme="dark"] .profile-modal-textarea {
+  background: #141C2C !important;
+  border-color: #26334D !important;
+  color: #F1F5F9 !important;
+}
+
+[data-theme="dark"] .profile-modal-input:focus,
+[data-theme="dark"] .profile-modal-textarea:focus {
+  border-color: #E11D48 !important;
+  box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.2) !important;
+}
+
+[data-theme="dark"] .profile-modal-input::placeholder,
+[data-theme="dark"] .profile-modal-textarea::placeholder {
+  color: #64748B !important;
+}
+
+[data-theme="dark"] .profile-modal-cancel-btn {
+  background: #141C2C !important;
+  border-color: #26334D !important;
+  color: #94A3B8 !important;
+}
+
+[data-theme="dark"] .profile-modal-cancel-btn:hover {
+  background: #1F2942 !important;
+  color: #F1F5F9 !important;
+}
+
+[data-theme="dark"] .profile-modal-card p {
+  color: #94A3B8 !important;
+}
+

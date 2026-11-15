@@ -730,8 +730,8 @@ export function ProfilePage({ username, onNavigate }) {
                       <div className="profile-post-body-row">
                         <div className="profile-post-text-side">
                           {comment.postTitle && (
-                            <p style={{ margin: '0 0 6px', fontSize: 13, color: '#64748B', fontWeight: 500 }}>
-                              On: <span style={{ color: '#0F172A', fontWeight: 600 }}>{comment.postTitle}</span>
+                            <p className="profile-comment-on-meta" style={{ margin: '0 0 6px', fontSize: 13, color: '#64748B', fontWeight: 500 }}>
+                              On: <span className="profile-comment-on-title" style={{ fontWeight: 600 }}>{comment.postTitle}</span>
                             </p>
                           )}
                           <p className="profile-post-text-content">
@@ -851,8 +851,8 @@ export function ProfilePage({ username, onNavigate }) {
                       <div className="profile-post-body-row">
                         <div className="profile-post-text-side">
                           <span className="profile-post-topic-tag">{category}</span>
-                          <h4 style={{ margin: 0, fontSize: 16, fontWeight: 700, color: '#0F172A' }}>{title}</h4>
-                          <p style={{ margin: 0, fontSize: 13, color: '#64748B' }}>
+                          <h4 className="profile-topic-item-title" style={{ margin: 0, fontSize: 16, fontWeight: 700 }}>{title}</h4>
+                          <p className="profile-topic-item-desc" style={{ margin: 0, fontSize: 13, color: '#64748B' }}>
                             {topic.commentCount || topic.post_count || 0} discussions in this community
                           </p>
                         </div>

@@ -4746,3 +4746,430 @@
   transform: translateY(-1px);
   box-shadow: 0 6px 16px rgba(245, 0, 87, 0.35);
 }
+
+/* ==========================================================================
+   DARK THEME SPECIFIC OVERRIDES FOR TOPIC DISCUSSION & COMMUNITY
+   ========================================================================== */
+[data-theme="dark"] .topic-discussion-page-root,
+[data-theme="dark"] .topic-community-page-root {
+  background-color: var(--page-bg, #0E131F);
+  background: radial-gradient(circle at 50% -100px, #181932 0%, #0E131F 500px, #0E131F 100%);
+  color: var(--text-primary, #F1F5F9);
+}
+
+/* Breadcrumbs */
+[data-theme="dark"] .topic-disc-breadcrumb .breadcrumb-link,
+[data-theme="dark"] .community-breadcrumb-nav .breadcrumb-link {
+  color: #94A3B8 !important;
+}
+[data-theme="dark"] .topic-disc-breadcrumb .breadcrumb-link:hover,
+[data-theme="dark"] .community-breadcrumb-nav .breadcrumb-link:hover {
+  color: #F1F5F9 !important;
+}
+[data-theme="dark"] .topic-disc-breadcrumb .breadcrumb-separator,
+[data-theme="dark"] .community-breadcrumb-nav .breadcrumb-separator {
+  color: #64748B !important;
+}
+[data-theme="dark"] .topic-disc-breadcrumb .breadcrumb-current,
+[data-theme="dark"] .community-breadcrumb-nav .breadcrumb-current {
+  color: #F1F5F9 !important;
+}
+
+/* 1. Topic Header Card (Banner & Details) */
+[data-theme="dark"] .community-hero-banner,
+[data-theme="dark"] .community-hero-banner.compact-hero-banner {
+  background: #182032 !important;
+  border-color: #26334D !important;
+  box-shadow: none !important;
+}
+
+[data-theme="dark"] .compact-hero-title,
+[data-theme="dark"] .community-hero-title {
+  color: #F1F5F9 !important;
+}
+
+[data-theme="dark"] .compact-hero-pill-badge,
+[data-theme="dark"] .community-hero-pill-badge {
+  background: rgba(190, 24, 93, 0.2) !important;
+  color: #FF6B9D !important;
+  border-color: rgba(244, 63, 94, 0.3) !important;
+}
+
+[data-theme="dark"] .compact-hero-stats-line,
+[data-theme="dark"] .community-hero-stats-line {
+  color: #94A3B8 !important;
+}
+
+[data-theme="dark"] .compact-hero-stats-line .meta-dot,
+[data-theme="dark"] .community-hero-stats-line .meta-dot {
+  color: #64748B !important;
+}
+
+[data-theme="dark"] .compact-hero-description,
+[data-theme="dark"] .community-hero-description {
+  color: #CBD5E1 !important;
+}
+
+[data-theme="dark"] .compact-icon-badge,
+[data-theme="dark"] .community-hero-icon-badge {
+  background-color: #141C2C !important;
+  border-color: #26334D !important;
+  box-shadow: none !important;
+}
+
+[data-theme="dark"] .compact-join-btn.joined {
+  background: #141C2C !important;
+  color: #4ADE80 !important;
+  border-color: #166534 !important;
+  box-shadow: none !important;
+}
+
+/* 2. Composer Card */
+[data-theme="dark"] .community-prominent-composer-card {
+  background: #182032 !important;
+  border-color: #26334D !important;
+  box-shadow: none !important;
+}
+
+[data-theme="dark"] .prominent-composer-prompt {
+  color: #F1F5F9 !important;
+}
+
+[data-theme="dark"] .prominent-composer-sub {
+  color: #94A3B8 !important;
+}
+
+[data-theme="dark"] .prominent-composer-avatar {
+  background: #141C2C !important;
+  border-color: #26334D !important;
+}
+
+[data-theme="dark"] .topic-badge-pill {
+  background: #141C2C !important;
+  border-color: #26334D !important;
+  color: #CBD5E1 !important;
+}
+
+[data-theme="dark"] .prominent-headline-input,
+[data-theme="dark"] .prominent-body-textarea {
+  background: #141C2C !important;
+  border-color: #26334D !important;
+  color: #F1F5F9 !important;
+}
+
+[data-theme="dark"] .prominent-headline-input::placeholder,
+[data-theme="dark"] .prominent-body-textarea::placeholder {
+  color: #64748B !important;
+}
+
+[data-theme="dark"] .prominent-composer-toolbar {
+  border-top-color: #26334D !important;
+}
+
+[data-theme="dark"] .composer-pill {
+  background: #141C2C !important;
+  border-color: #26334D !important;
+  color: #94A3B8 !important;
+}
+
+[data-theme="dark"] .composer-pill:hover {
+  background: #202B42 !important;
+  color: #F1F5F9 !important;
+}
+
+[data-theme="dark"] .composer-pill.active {
+  background: rgba(190, 18, 60, 0.2) !important;
+  color: #FB7185 !important;
+  border-color: rgba(251, 113, 133, 0.4) !important;
+}
+
+[data-theme="dark"] .composer-cancel-btn {
+  color: #94A3B8 !important;
+}
+
+[data-theme="dark"] .composer-cancel-btn:hover {
+  color: #F1F5F9 !important;
+}
+
+/* 3. Feed Tab Bar and Filter Button */
+[data-theme="dark"] .community-filter-tab {
+  background: #182032 !important;
+  border: 1px solid #26334D !important;
+  color: #94A3B8 !important;
+}
+
+[data-theme="dark"] .community-filter-tab:hover {
+  background: #202B42 !important;
+  color: #F1F5F9 !important;
+}
+
+[data-theme="dark"] .community-filter-tab.active {
+  background: #BE123C !important;
+  border-color: #BE123C !important;
+  color: #FFFFFF !important;
+}
+
+[data-theme="dark"] .community-filter-toggle-btn {
+  background: #182032 !important;
+  border-color: #26334D !important;
+  color: #94A3B8 !important;
+}
+
+[data-theme="dark"] .community-filter-toggle-btn:hover {
+  background: #202B42 !important;
+  border-color: #384A6E !important;
+  color: #F1F5F9 !important;
+}
+
+/* 4. Post Cards in the Feed */
+[data-theme="dark"] .community-feed-post-card {
+  background: #182032 !important;
+  border-color: #26334D !important;
+  box-shadow: none !important;
+}
+
+[data-theme="dark"] .community-feed-post-card:hover {
+  border-color: #384A6E !important;
+}
+
+[data-theme="dark"] .community-post-title {
+  color: #F1F5F9 !important;
+}
+
+[data-theme="dark"] .community-post-title:hover {
+  color: #FF6B9D !important;
+}
+
+[data-theme="dark"] .community-post-snippet {
+  color: #CBD5E1 !important;
+}
+
+[data-theme="dark"] .community-post-author-name {
+  color: #F1F5F9 !important;
+}
+
+[data-theme="dark"] .community-post-timestamp {
+  color: #94A3B8 !important;
+}
+
+[data-theme="dark"] .community-post-topic-tag-pill {
+  background: rgba(22, 101, 52, 0.25) !important;
+  color: #4ADE80 !important;
+  border: 1px solid rgba(74, 222, 128, 0.3) !important;
+}
+
+[data-theme="dark"] .post-options-menu-btn {
+  color: #94A3B8 !important;
+}
+
+[data-theme="dark"] .post-options-menu-btn:hover {
+  background: #202B42 !important;
+  color: #F1F5F9 !important;
+}
+
+[data-theme="dark"] .community-post-thumbnail-wrap {
+  background: #141C2C !important;
+  border-color: #26334D !important;
+}
+
+[data-theme="dark"] .post-hashtag-pill {
+  background: rgba(190, 18, 60, 0.2) !important;
+  color: #FB7185 !important;
+}
+
+[data-theme="dark"] .community-post-actions-row .post-action-btn {
+  color: #94A3B8 !important;
+}
+
+[data-theme="dark"] .community-post-actions-row .post-action-btn:hover {
+  color: #F1F5F9 !important;
+}
+
+[data-theme="dark"] .community-post-actions-row .post-action-btn.active-comments,
+[data-theme="dark"] .community-post-actions-row .post-action-btn.active-heart {
+  color: #FB7185 !important;
+}
+
+/* In-Feed Expandable Comments in Dark Mode */
+[data-theme="dark"] .infeed-comments-container {
+  background: #141C2C !important;
+  border-color: #26334D !important;
+}
+
+[data-theme="dark"] .infeed-composer-box {
+  background: #182032 !important;
+  border-color: #26334D !important;
+}
+
+[data-theme="dark"] .infeed-composer-input {
+  color: #F1F5F9 !important;
+}
+
+[data-theme="dark"] .infeed-composer-input::placeholder {
+  color: #64748B !important;
+}
+
+[data-theme="dark"] .infeed-comment-author {
+  color: #F1F5F9 !important;
+}
+
+[data-theme="dark"] .infeed-comment-text {
+  color: #E2E8F0 !important;
+}
+
+[data-theme="dark"] .infeed-comment-time {
+  color: #94A3B8 !important;
+}
+
+[data-theme="dark"] .infeed-reply-composer input {
+  background: #182032 !important;
+  border-color: #26334D !important;
+  color: #F1F5F9 !important;
+}
+
+[data-theme="dark"] .infeed-reply-composer input::placeholder {
+  color: #64748B !important;
+}
+
+[data-theme="dark"] .infeed-comments-title {
+  color: #F1F5F9 !important;
+}
+
+[data-theme="dark"] .infeed-comment-action-btn {
+  color: #94A3B8 !important;
+}
+
+[data-theme="dark"] .infeed-comment-action-btn:hover {
+  color: #F1F5F9 !important;
+}
+
+[data-theme="dark"] .community-empty-posts-state {
+  background: #182032 !important;
+  border-color: #26334D !important;
+}
+
+[data-theme="dark"] .empty-state-title {
+  color: #F1F5F9 !important;
+}
+
+[data-theme="dark"] .empty-state-desc {
+  color: #94A3B8 !important;
+}
+
+[data-theme="dark"] .empty-state-icon-badge {
+  background: #141C2C !important;
+  box-shadow: none !important;
+}
+
+/* 5. Right-Rail Cards: About, Guidelines, and Related Topics */
+[data-theme="dark"] .topic-header-card,
+[data-theme="dark"] .post-discussion-card,
+[data-theme="dark"] .comment-card,
+[data-theme="dark"] .comment-composer-box,
+[data-theme="dark"] .topic-overview-card,
+[data-theme="dark"] .related-discussions-card,
+[data-theme="dark"] .community-sidebar-about-card,
+[data-theme="dark"] .community-sidebar-guidelines-card,
+[data-theme="dark"] .community-sidebar-related-card,
+[data-theme="dark"] .guidelines-widget-card {
+  background: #182032 !important;
+  border-color: #26334D !important;
+  color: #F1F5F9 !important;
+  box-shadow: none !important;
+}
+
+[data-theme="dark"] .sidebar-card-title {
+  color: #F1F5F9 !important;
+}
+
+[data-theme="dark"] .sidebar-about-desc {
+  color: #94A3B8 !important;
+}
+
+[data-theme="dark"] .stat-num {
+  color: #F1F5F9 !important;
+}
+
+[data-theme="dark"] .stat-lbl {
+  color: #94A3B8 !important;
+}
+
+[data-theme="dark"] .sidebar-category-tag-wrap {
+  border-top-color: #26334D !important;
+}
+
+[data-theme="dark"] .sidebar-category-pill {
+  background: rgba(190, 24, 93, 0.2) !important;
+  color: #FF6B9D !important;
+  border-color: rgba(244, 63, 94, 0.3) !important;
+}
+
+/* Guidelines Widget */
+[data-theme="dark"] .guidelines-rule-item {
+  color: #CBD5E1 !important;
+}
+
+[data-theme="dark"] .rule-check-icon {
+  stroke: #FF6B9D !important;
+  color: #FF6B9D !important;
+}
+
+/* Related Topics Widget */
+[data-theme="dark"] .sidebar-view-all-link {
+  color: #FF6B9D !important;
+}
+
+[data-theme="dark"] .sidebar-view-all-link:hover {
+  color: #FDA4AF !important;
+}
+
+[data-theme="dark"] .related-topic-item:hover {
+  background: #202B42 !important;
+}
+
+[data-theme="dark"] .related-topic-name {
+  color: #F1F5F9 !important;
+}
+
+[data-theme="dark"] .related-topic-discussions {
+  color: #94A3B8 !important;
+}
+
+[data-theme="dark"] .related-chevron {
+  color: #64748B !important;
+}
+
+[data-theme="dark"] .related-topic-thumb {
+  border: 1px solid #26334D !important;
+}
+
+[data-theme="dark"] .discussion-post-title,
+[data-theme="dark"] .comment-author-name {
+  color: #F1F5F9 !important;
+}
+
+[data-theme="dark"] .discussion-post-body,
+[data-theme="dark"] .comment-body-text {
+  color: #E2E8F0 !important;
+}
+
+[data-theme="dark"] .comment-composer-textarea {
+  background: #131A29 !important;
+  border-color: #26334D !important;
+  color: #F1F5F9 !important;
+}
+
+[data-theme="dark"] .comment-composer-textarea::placeholder {
+  color: #64748B !important;
+}
+
+[data-theme="dark"] .topic-overview-title,
+[data-theme="dark"] .guidelines-title {
+  color: #F1F5F9 !important;
+}
+
+[data-theme="dark"] .topic-overview-desc,
+[data-theme="dark"] .guidelines-desc {
+  color: #94A3B8 !important;
+}
+

@@ -528,3 +528,43 @@
     border-top: 1px solid #f1f5f9;
   }
 }
+
+/* ==========================================================================
+   DARK THEME SPECIFIC OVERRIDES FOR MY TOPICS
+   ========================================================================== */
+[data-theme="dark"] .my-topics-header-card,
+[data-theme="dark"] .my-topic-row-card,
+[data-theme="dark"] .my-topics-empty-state-card {
+  background: #182032 !important;
+  border-color: #26334D !important;
+  color: #F1F5F9 !important;
+}
+
+[data-theme="dark"] .my-topics-page-title,
+[data-theme="dark"] .my-topic-row-title {
+  color: #F1F5F9 !important;
+}
+
+[data-theme="dark"] .my-topics-page-subtitle,
+[data-theme="dark"] .my-topic-row-desc,
+[data-theme="dark"] .my-topic-stat-item {
+  color: #94A3B8 !important;
+}
+
+[data-theme="dark"] .my-topics-filter-tab {
+  background: #182032;
+  border-color: #26334D;
+  color: #94A3B8;
+}
+
+[data-theme="dark"] .my-topics-filter-tab:hover {
+  background: #1F2942;
+  color: #F1F5F9;
+}
+
+[data-theme="dark"] .my-topics-filter-tab.active {
+  background: #E11D48;
+  border-color: #E11D48;
+  color: #FFFFFF;
+}
+

@@ -1377,3 +1377,105 @@
     justify-content: center;
   }
 }
+
+/* ==========================================================================
+   DARK THEME SPECIFIC OVERRIDES FOR EXPLORE
+   ========================================================================== */
+[data-theme="dark"] .trending-discussion-card,
+[data-theme="dark"] .popular-topic-card,
+[data-theme="dark"] .explore-composer-card,
+[data-theme="dark"] .explore-sidebar-card,
+[data-theme="dark"] .explore-widget-card,
+[data-theme="dark"] .explore-guidelines-card {
+  background: #182032 !important;
+  border-color: #26334D !important;
+  color: #F1F5F9 !important;
+}
+
+[data-theme="dark"] .explore-widget-title {
+  color: #F1F5F9 !important;
+}
+
+[data-theme="dark"] .explore-widget-viewall-btn {
+  color: #FF6B9D !important;
+}
+
+[data-theme="dark"] .explore-trending-item:hover,
+[data-theme="dark"] .explore-suggested-item:hover {
+  background: #1F2942 !important;
+}
+
+[data-theme="dark"] .explore-trending-name,
+[data-theme="dark"] .explore-suggested-name {
+  color: #F1F5F9 !important;
+}
+
+[data-theme="dark"] .explore-trending-count,
+[data-theme="dark"] .explore-suggested-count {
+  color: #94A3B8 !important;
+}
+
+[data-theme="dark"] .explore-trending-rank {
+  color: #94A3B8 !important;
+}
+
+[data-theme="dark"] .guidelines-title {
+  color: #F1F5F9 !important;
+}
+
+[data-theme="dark"] .guidelines-description {
+  color: #94A3B8 !important;
+}
+
+[data-theme="dark"] .guidelines-read-link {
+  color: #FF6B9D !important;
+}
+
+[data-theme="dark"] .discussion-main-title {
+  color: #F1F5F9 !important;
+}
+
+[data-theme="dark"] .discussion-preview-text {
+  color: #94A3B8 !important;
+}
+
+[data-theme="dark"] .explore-category-pill {
+  background: #182032;
+  border-color: #26334D;
+  color: #94A3B8;
+}
+
+[data-theme="dark"] .explore-category-pill:hover {
+  background: #1F2942;
+  color: #F1F5F9;
+  border-color: #384A6E;
+}
+
+[data-theme="dark"] .explore-category-pill.active {
+  background: #E11D48;
+  border-color: #E11D48;
+  color: #FFFFFF;
+}
+
+[data-theme="dark"] .discussion-vote-box {
+  background: #1C263C;
+  border-color: #26334D;
+}
+
+[data-theme="dark"] .explore-more-dropdown-menu {
+  background: #182032;
+  border-color: #26334D;
+}
+
+[data-theme="dark"] .explore-more-item {
+  color: #F1F5F9;
+}
+
+[data-theme="dark"] .explore-more-item:hover {
+  background: #1F2942;
+}
+
+[data-theme="dark"] .discussions-header-bar {
+  border-bottom-color: #26334D;
+}
+

@@ -650,6 +650,11 @@ export function PostDiscussionPage({ postId, topicId = 'MENTAL_HEALTH', onNaviga
                   alt="Attached illustration"
                   className="post-disc-media-img"
                   loading="lazy"
+                  onError={(e) => {
+                    if (e.currentTarget.parentElement) {
+                      e.currentTarget.parentElement.style.display = 'none';
+                    }
+                  }}
                 />
               </div>
             )}

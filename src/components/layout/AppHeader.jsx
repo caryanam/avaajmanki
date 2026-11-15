@@ -3,19 +3,20 @@ import { Search, Bell, Sun, Moon, ChevronDown } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext.jsx';
 import { useNotifications } from '../../context/NotificationContext.jsx';
 import { useLanguage } from '../../context/LanguageContext.jsx';
+import { useTheme } from '../../context/ThemeContext.jsx';
 import logoMark from '../../assets/home/logo-mark.png';
 
 export function AppHeader({ onNavigate }) {
   const { currentUser } = useAuth();
   const { unreadCount = 0 } = useNotifications() || {};
   const { t } = useLanguage();
+  const { isDark, toggleTheme } = useTheme();
   const [searchQuery, setSearchQuery] = useState(() => {
     if (typeof window !== 'undefined') {
       return new URLSearchParams(window.location.search).get('q') || '';
     }
     return '';
   });
-  const [isDarkMode, setIsDarkMode] = useState(false);
 
   // Handle Ctrl+K shortcut to focus search input
   const searchInputRef = React.useRef(null);
@@ -103,10 +104,10 @@ export function AppHeader({ onNavigate }) {
           <button
             type="button"
             className="header-icon-btn"
-            onClick={() => setIsDarkMode(!isDarkMode)}
-            title={isDarkMode ? t('nav.lightMode', 'Switch to Light Mode') : t('nav.darkMode', 'Switch to Dark Mode')}
+            onClick={toggleTheme}
+            title={isDark ? t('nav.lightMode', 'Switch to Light Mode') : t('nav.darkMode', 'Switch to Dark Mode')}
           >
-            {isDarkMode ? <Moon size={18} /> : <Sun size={18} />}
+            {isDark ? <Moon size={18} /> : <Sun size={18} />}
           </button>
 
           {/* Notifications */}
@@ -117,7 +118,9 @@ export function AppHeader({ onNavigate }) {
             title={t('nav.notifications', 'Notifications')}
           >
             <Bell size={18} />
-            <span className="header-badge">{unreadCount > 0 ? unreadCount : 3}</span>
+            {unreadCount > 0 && (
+              <span className="header-badge">{unreadCount > 9 ? '9+' : unreadCount}</span>
+            )}
           </button>
 
           {/* User Profile Avatar with dropdown chevron */}

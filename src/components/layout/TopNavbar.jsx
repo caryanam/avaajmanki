@@ -1,10 +1,11 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Home, Compass, Search, PlusSquare, Bell, User as UserIcon, Menu, MessageSquare, Sun, ChevronDown } from 'lucide-react';
+import { Home, Compass, Search, PlusSquare, Bell, User as UserIcon, Menu, MessageSquare, Sun, Moon, ChevronDown } from 'lucide-react';
 import logoMKA from '../../assets/logo_MKA.png';
 import { useAuth } from '../../context/AuthContext.jsx';
 import { useNotifications } from '../../context/NotificationContext.jsx';
 import { useLanguage } from '../../context/LanguageContext.jsx';
 import { useChat } from '../../context/ChatContext.jsx';
+import { useTheme } from '../../context/ThemeContext.jsx';
 import { InitialAvatar } from '../profile/InitialAvatar.jsx';
 import { Tooltip } from '../common/Tooltip.jsx';
 import { Drawer } from '../common/Drawer.jsx';
@@ -14,6 +15,7 @@ export function TopNavbar({ activeRoute, onNavigate }) {
   const { currentUser, logout } = useAuth();
   const { unreadCount } = useNotifications();
   const { t } = useLanguage();
+  const { isDark, toggleTheme } = useTheme();
   const chatContext = useChat();
   const hasUnreadMessages = chatContext?.hasUnreadMessages || false;
   const [searchQuery, setSearchQuery] = useState('');
@@ -135,10 +137,10 @@ export function TopNavbar({ activeRoute, onNavigate }) {
             margin: '8px auto 0',
             width: 'calc(100% - 24px)',
             maxWidth: '1560px',
-            background: '#FFFFFF',
+            background: isDark ? '#182032' : '#FFFFFF',
             borderRadius: '20px',
-            border: '1.5px solid rgba(45, 29, 21, 0.08)',
-            boxShadow: '0 4px 20px rgba(45, 29, 21, 0.04)',
+            border: isDark ? '1.5px solid #26334D' : '1.5px solid rgba(45, 29, 21, 0.08)',
+            boxShadow: isDark ? '0 4px 20px rgba(0, 0, 0, 0.35)' : '0 4px 20px rgba(45, 29, 21, 0.04)',
             padding: '0 24px',
             boxSizing: 'border-box',
           }}
@@ -183,7 +185,7 @@ export function TopNavbar({ activeRoute, onNavigate }) {
                   style={{
                     fontSize: '18px',
                     fontWeight: 800,
-                    color: '#1F161A',
+                    color: isDark ? '#F1F5F9' : '#1F161A',
                     letterSpacing: '-0.02em',
                   }}
                 >
@@ -226,9 +228,9 @@ export function TopNavbar({ activeRoute, onNavigate }) {
                   width: '100%',
                   padding: '9px 74px 9px 40px',
                   borderRadius: '24px',
-                  border: '1.5px solid #EADBDE',
-                  background: '#FFFFFF',
-                  color: '#1F161A',
+                  border: isDark ? '1.5px solid #26334D' : '1.5px solid #EADBDE',
+                  background: isDark ? '#141C2C' : '#FFFFFF',
+                  color: isDark ? '#F1F5F9' : '#1F161A',
                   fontSize: '13.5px',
                   outline: 'none',
                   boxSizing: 'border-box',
@@ -256,23 +258,24 @@ export function TopNavbar({ activeRoute, onNavigate }) {
 
             {/* Right Controls: Theme Toggle, Notifications, Profile */}
             <div style={{ display: 'flex', alignItems: 'center', gap: '14px', flexShrink: 0 }}>
-              {/* Theme Toggle Sun Icon */}
+              {/* Theme Toggle Button */}
               <button
                 type="button"
-                title="Toggle Theme"
+                onClick={toggleTheme}
+                title={isDark ? t('nav.lightMode', 'Switch to Light Mode') : t('nav.darkMode', 'Switch to Dark Mode')}
                 style={{
                   background: 'none',
                   border: 'none',
                   padding: '8px',
                   cursor: 'pointer',
-                  color: '#574B47',
+                  color: isDark ? '#F1F5F9' : '#574B47',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
                   borderRadius: '50%',
                 }}
               >
-                <Sun size={20} />
+                {isDark ? <Moon size={20} /> : <Sun size={20} />}
               </button>
 
               {/* Notification Bell */}
@@ -293,27 +296,29 @@ export function TopNavbar({ activeRoute, onNavigate }) {
                 }}
               >
                 <Bell size={20} />
-                <span
-                  style={{
-                    position: 'absolute',
-                    top: '4px',
-                    right: '4px',
-                    minWidth: '16px',
-                    height: '16px',
-                    borderRadius: '8px',
-                    backgroundColor: '#E11D48',
-                    color: '#FFFFFF',
-                    fontSize: '9px',
-                    fontWeight: 800,
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    border: '1.5px solid #FFFFFF',
-                    padding: '0 2px',
-                  }}
-                >
-                  {unreadCount > 0 ? (unreadCount > 9 ? '9+' : unreadCount) : '3'}
-                </span>
+                {unreadCount > 0 && (
+                  <span
+                    style={{
+                      position: 'absolute',
+                      top: '4px',
+                      right: '4px',
+                      minWidth: '16px',
+                      height: '16px',
+                      borderRadius: '8px',
+                      backgroundColor: '#E11D48',
+                      color: '#FFFFFF',
+                      fontSize: '9px',
+                      fontWeight: 800,
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      border: '1.5px solid #FFFFFF',
+                      padding: '0 2px',
+                    }}
+                  >
+                    {unreadCount > 9 ? '9+' : unreadCount}
+                  </span>
+                )}
               </button>
 
               {/* User Avatar + Name + Dropdown */}

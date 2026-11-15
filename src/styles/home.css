@@ -1424,3 +1424,315 @@
     display: none;
   }
 }
+
+/* ==========================================================================
+   DARK THEME SPECIFIC OVERRIDES FOR HOME & USER LAYOUT
+   ========================================================================== */
+[data-theme="dark"] {
+  --page-bg: #0E131F;
+  --white: #182032;
+  --text-primary: #F1F5F9;
+  --text-secondary: #94A3B8;
+  --text-muted: #64748B;
+  --border-light: #26334D;
+  --border-subtle: #1E283D;
+  --card-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+  --card-shadow-hover: 0 8px 24px rgba(0, 0, 0, 0.55);
+  --light-pink-bg: rgba(196, 0, 93, 0.16);
+  --blush-bg: #141C2C;
+}
+
+[data-theme="dark"] .home-page-root {
+  background-color: var(--page-bg);
+  background: radial-gradient(circle at 50% -100px, #181932 0%, #0E131F 500px, #0E131F 100%);
+  color: var(--text-primary);
+}
+
+[data-theme="dark"] .app-header {
+  background: rgba(14, 19, 31, 0.95);
+  border-bottom: 1px solid var(--border-light);
+}
+
+[data-theme="dark"] .header-brand-title {
+  color: var(--text-primary);
+}
+
+[data-theme="dark"] .header-brand-subtitle {
+  color: var(--text-muted);
+}
+
+[data-theme="dark"] .header-search-input {
+  background: #141C2C;
+  border-color: var(--border-subtle);
+  color: var(--text-primary);
+}
+
+[data-theme="dark"] .header-search-input:focus {
+  border-color: var(--accent-pink);
+  box-shadow: 0 0 0 3px rgba(255, 107, 157, 0.15);
+}
+
+[data-theme="dark"] .header-search-input::placeholder {
+  color: #64748B;
+}
+
+[data-theme="dark"] .header-icon-btn {
+  color: var(--text-secondary);
+  background: #182032;
+  border: 1px solid var(--border-subtle);
+}
+
+[data-theme="dark"] .header-icon-btn:hover {
+  color: var(--text-primary);
+  background: #1F2942;
+  border-color: var(--border-light);
+}
+
+[data-theme="dark"] .header-profile-btn {
+  border-color: var(--border-subtle);
+  color: var(--text-primary);
+}
+
+[data-theme="dark"] .sidebar-main-card {
+  background: var(--white);
+  border-color: var(--border-light);
+}
+
+[data-theme="dark"] .nav-item-btn {
+  color: var(--text-secondary);
+}
+
+[data-theme="dark"] .nav-item-label {
+  color: var(--text-primary);
+}
+
+[data-theme="dark"] .nav-item-btn:hover {
+  background: rgba(255, 255, 255, 0.06);
+  color: #FFFFFF;
+}
+
+[data-theme="dark"] .nav-item-btn.active {
+  background: rgba(196, 0, 93, 0.22);
+  color: #FF6B9D;
+}
+
+[data-theme="dark"] .nav-item-btn.active .nav-item-label {
+  color: #FF6B9D;
+}
+
+[data-theme="dark"] .sidebar-divider {
+  background: var(--border-light);
+}
+
+[data-theme="dark"] .community-post-card {
+  background: var(--white);
+  border-color: var(--border-light);
+  color: var(--text-primary);
+}
+
+[data-theme="dark"] .post-author-handle {
+  color: var(--text-primary);
+}
+
+[data-theme="dark"] .post-content-text {
+  color: var(--text-primary);
+}
+
+[data-theme="dark"] .post-attachment-wrap {
+  background: #141C2C;
+  border-color: var(--border-light);
+}
+
+[data-theme="dark"] .post-composer-card {
+  background: var(--white);
+  border-color: var(--border-light);
+}
+
+[data-theme="dark"] .composer-input-trigger {
+  background: #141C2C;
+  border-color: var(--border-subtle);
+  color: var(--text-muted);
+}
+
+[data-theme="dark"] .composer-input-trigger:hover {
+  background: #182032;
+  border-color: #3E4F70;
+}
+
+[data-theme="dark"] .composer-bottom-actions {
+  border-top-color: var(--border-subtle);
+}
+
+[data-theme="dark"] .composer-tool-btn {
+  color: var(--text-secondary);
+}
+
+[data-theme="dark"] .composer-tool-btn:hover {
+  background: #1F2942;
+  color: var(--text-primary);
+}
+
+[data-theme="dark"] .trending-topics-card,
+[data-theme="dark"] .trending-pulse-widget,
+[data-theme="dark"] .pulse-widget-card,
+[data-theme="dark"] .home-widget-card,
+[data-theme="dark"] .sidebar-widget-card {
+  background: #182032 !important;
+  border-color: #26334D !important;
+  color: #F1F5F9 !important;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25) !important;
+}
+
+[data-theme="dark"] .widget-title {
+  color: #F1F5F9 !important;
+}
+
+[data-theme="dark"] .widget-view-all {
+  color: #FF6B9D !important;
+}
+
+[data-theme="dark"] .widget-view-all:hover {
+  color: #FF85B2 !important;
+}
+
+/* 1. Trending in Awaaj Pulse Widget in Dark Mode */
+[data-theme="dark"] .trending-rank {
+  color: #94A3B8 !important;
+}
+
+[data-theme="dark"] .trending-thumb {
+  border-color: #26334D !important;
+  background: #141C2C !important;
+}
+
+[data-theme="dark"] .trending-category-badge {
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: #E2E8F0 !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+}
+
+[data-theme="dark"] .trending-title {
+  color: #F1F5F9 !important;
+}
+
+[data-theme="dark"] .trending-item:hover .trending-title {
+  color: #FF6B9D !important;
+}
+
+[data-theme="dark"] .trending-meta {
+  color: #94A3B8 !important;
+}
+
+/* 2. Popular Topics Grid Widget in Dark Mode */
+[data-theme="dark"] .popular-topic-card {
+  background: #141C2C !important;
+  border-color: #26334D !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2) !important;
+}
+
+[data-theme="dark"] .popular-topic-card:hover {
+  background: #1F2942 !important;
+  border-color: var(--accent-pink, #BE185D) !important;
+  transform: translateY(-1px);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35) !important;
+}
+
+[data-theme="dark"] .popular-topic-name {
+  color: #F1F5F9 !important;
+}
+
+[data-theme="dark"] .popular-topic-count {
+  color: #94A3B8 !important;
+}
+
+[data-theme="dark"] .popular-topic-icon-wrap {
+  background-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+/* 3. Explore More Topics List Widget in Dark Mode */
+[data-theme="dark"] .explore-topic-item {
+  color: #F1F5F9 !important;
+}
+
+[data-theme="dark"] .explore-topic-item:hover {
+  background: #1F2942 !important;
+}
+
+[data-theme="dark"] .explore-topic-thumb {
+  border-color: #26334D !important;
+  background: #141C2C !important;
+}
+
+[data-theme="dark"] .explore-topic-name {
+  color: #F1F5F9 !important;
+}
+
+[data-theme="dark"] .explore-topic-count {
+  color: #94A3B8 !important;
+}
+
+[data-theme="dark"] .explore-topic-desc {
+  color: #94A3B8 !important;
+}
+
+[data-theme="dark"] .explore-topic-arrow {
+  color: #64748B !important;
+}
+
+[data-theme="dark"] .explore-topic-item:hover .explore-topic-arrow {
+  color: #F1F5F9 !important;
+}
+
+/* Left Sidebar Promotional Section in Dark Mode */
+[data-theme="dark"] .sidebar-promo-section {
+  background: #182032 !important;
+}
+
+[data-theme="dark"] .promo-content {
+  background: linear-gradient(180deg, #1C1938 0%, #182032 100%) !important;
+}
+
+[data-theme="dark"] .promo-title {
+  color: #F1F5F9 !important;
+}
+
+[data-theme="dark"] .promo-desc {
+  color: #94A3B8 !important;
+}
+
+[data-theme="dark"] .online-now-card {
+  background: #141B30;
+  border-color: #26334D;
+}
+
+[data-theme="dark"] .online-now-status {
+  color: #F1F5F9;
+}
+
+[data-theme="dark"] .online-avatar-item,
+[data-theme="dark"] .online-avatar-more {
+  border-color: #141B30;
+}
+
+[data-theme="dark"] .online-avatar-more {
+  background: #1F2942;
+  color: #F1F5F9;
+}
+
+[data-theme="dark"] .filter-tab-btn {
+  background: #182032;
+  color: var(--text-secondary);
+  border-color: var(--border-light);
+}
+
+[data-theme="dark"] .filter-tab-btn:hover {
+  background: #1F2942;
+  color: var(--text-primary);
+}
+
+[data-theme="dark"] .filter-tab-btn.active {
+  background: var(--primary-pink);
+  color: #FFFFFF;
+  border-color: var(--primary-pink);
+}
+

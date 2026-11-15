@@ -828,3 +828,76 @@
     text-align: center;
   }
 }
+
+/* ==========================================================================
+   DARK THEME SPECIFIC OVERRIDES FOR CREATE TOPIC MODAL
+   ========================================================================== */
+[data-theme="dark"] {
+  --ct-header-pink: #182032;
+  --ct-header-soft: #141C2C;
+  --ct-header-gradient: linear-gradient(110deg, #182032 0%, #141C2C 100%);
+  --ct-selected-bg: rgba(245, 0, 87, 0.16);
+  --ct-input-bg: #131A29;
+  --ct-upload-bg: #141C2C;
+  --ct-surface: #182032;
+  --ct-heading: #F1F5F9;
+  --ct-text: #E2E8F0;
+  --ct-muted: #94A3B8;
+  --ct-border: #26334D;
+  --ct-overlay: rgba(0, 0, 0, 0.7);
+}
+
+[data-theme="dark"] .ct-modal-card {
+  background: #182032;
+  border: 1px solid #26334D;
+}
+
+[data-theme="dark"] .ct-input,
+[data-theme="dark"] .ct-textarea {
+  background: #131A29;
+  border-color: #26334D;
+  color: #F1F5F9;
+}
+
+[data-theme="dark"] .ct-input:focus,
+[data-theme="dark"] .ct-textarea:focus {
+  border-color: #F50057;
+}
+
+[data-theme="dark"] .ct-input::placeholder,
+[data-theme="dark"] .ct-textarea::placeholder {
+  color: #64748B;
+}
+
+[data-theme="dark"] .ct-category-card {
+  background: #131A29;
+  border-color: #26334D;
+  color: #E2E8F0;
+}
+
+[data-theme="dark"] .ct-category-card:hover {
+  background: #1F2942;
+  border-color: #384A6E;
+}
+
+[data-theme="dark"] .ct-category-card.selected {
+  background: rgba(245, 0, 87, 0.16);
+  border-color: #F50057;
+}
+
+[data-theme="dark"] .ct-modal-footer {
+  background: #141C2C;
+  border-top-color: #26334D;
+}
+
+[data-theme="dark"] .ct-btn-cancel {
+  background: #182032;
+  border-color: #26334D;
+  color: #94A3B8;
+}
+
+[data-theme="dark"] .ct-btn-cancel:hover {
+  background: #1F2942;
+  color: #F1F5F9;
+}
+

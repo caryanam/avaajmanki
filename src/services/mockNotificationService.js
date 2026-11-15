@@ -16,6 +16,19 @@ export const mockNotificationService = {
     return this.getNotifications().filter(n => n.userId === userId);
   },
 
+  getUnreadCount(userId) {
+    try {
+      const notifications = this.getNotifications();
+      if (!Array.isArray(notifications)) return 0;
+      if (userId) {
+        return notifications.filter(n => n && n.userId === userId && !n.isRead).length;
+      }
+      return notifications.filter(n => n && !n.isRead).length;
+    } catch (e) {
+      return 0;
+    }
+  },
+
   addNotification(notif) {
     const notifications = this.getNotifications();
     const newNotif = {

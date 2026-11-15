@@ -50,7 +50,7 @@ export function LeftSidebar({ activeRoute, onNavigate }) {
         label: t('nav.notifications', 'Notifications'),
         icon: Bell,
         route: '/notifications',
-        badge: unreadCount > 0 ? (unreadCount > 9 ? '9+' : unreadCount) : '3',
+        badge: unreadCount > 0 ? (unreadCount > 9 ? '9+' : unreadCount) : null,
       },
       { label: t('nav.myTopics', 'My Topics'), icon: FileText, route: '/my-posts' },
       {
@@ -82,8 +82,8 @@ export function LeftSidebar({ activeRoute, onNavigate }) {
             justifyContent: 'space-between',
             padding: '16px 12px',
             borderRadius: '20px',
-            background: '#FFFFFF',
-            border: '1.5px solid #F0E8EB',
+            background: 'var(--pure-white, #FFFFFF)',
+            border: '1.5px solid var(--border-light, #F0E8EB)',
             boxShadow: '0 4px 20px rgba(45, 29, 21, 0.04)',
             height: 'calc(100vh - 100px)',
             boxSizing: 'border-box',
@@ -114,11 +114,11 @@ export function LeftSidebar({ activeRoute, onNavigate }) {
                     border: 'none',
                     cursor: 'pointer',
                     background: isActive
-                      ? '#FDF2F4'
+                      ? 'rgba(225, 29, 72, 0.15)'
                       : isHovered
-                      ? '#FBF2F5'
+                      ? 'rgba(255, 255, 255, 0.08)'
                       : 'transparent',
-                    color: isActive ? '#E11D48' : '#3F3338',
+                    color: isActive ? '#E11D48' : 'var(--eclipse, #3F3338)',
                     fontWeight: isActive ? 700 : 500,
                     fontSize: '13.5px',
                     transition: 'all 0.15s ease',

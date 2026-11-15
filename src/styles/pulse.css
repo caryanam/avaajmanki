@@ -3661,5 +3661,984 @@ body:has(.pulse-dashboard-root) {
   }
 }
 
+/* ==========================================================================
+   DARK THEME SPECIFIC OVERRIDES FOR AWAAJ PULSE
+   ========================================================================== */
+[data-theme="dark"] .pulse-dashboard-root {
+  background-color: var(--page-bg, #0E131F);
+  background: radial-gradient(circle at 50% -100px, #181932 0%, #0E131F 500px, #0E131F 100%);
+  color: var(--text-primary, #F1F5F9);
+}
+
+/* 1. Header & Category Pills */
+[data-theme="dark"] .pulse-header-icon-box {
+  background: #182032;
+  border-color: #26334D;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+[data-theme="dark"] .pulse-main-title {
+  color: #F1F5F9 !important;
+}
+
+[data-theme="dark"] .pulse-main-subtitle {
+  color: #94A3B8 !important;
+}
+
+[data-theme="dark"] .pulse-tagline {
+  color: #94A3B8 !important;
+}
+
+[data-theme="dark"] .pulse-region-badge {
+  background: #182032 !important;
+  border-color: #26334D !important;
+  color: #F1F5F9 !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+[data-theme="dark"] .pulse-region-label {
+  color: #F1F5F9 !important;
+}
+
+[data-theme="dark"] .pulse-category-pill {
+  background: #182032 !important;
+  border-color: #26334D !important;
+  color: #94A3B8 !important;
+}
+
+[data-theme="dark"] .pulse-category-pill:hover {
+  background: #1F2942 !important;
+  border-color: #384A6E !important;
+  color: #F1F5F9 !important;
+}
+
+[data-theme="dark"] .pulse-category-pill.active {
+  background: #C4005D !important;
+  border-color: #C4005D !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 2px 6px rgba(196, 0, 93, 0.35) !important;
+}
+
+/* 2. Top Story Hero Carousel Controls */
+[data-theme="dark"] .pulse-hero-arrow-btn {
+  background: rgba(24, 32, 50, 0.92) !important;
+  color: #F1F5F9 !important;
+  border: 1px solid #26334D !important;
+}
+
+[data-theme="dark"] .pulse-hero-arrow-btn:hover {
+  background: #1F2942 !important;
+  color: #FFFFFF !important;
+}
+
+[data-theme="dark"] .pulse-hero-empty {
+  background: #182032 !important;
+  border-color: #26334D !important;
+}
+
+[data-theme="dark"] .pulse-hero-empty .pulse-hero-headline {
+  color: #F1F5F9 !important;
+}
+
+[data-theme="dark"] .pulse-hero-empty .pulse-hero-summary {
+  color: #94A3B8 !important;
+}
+
+/* 3. News Article Cards (Secondary & Latest Stories) */
+[data-theme="dark"] .pulse-news-card {
+  background: #182032 !important;
+  border-color: #26334D !important;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25) !important;
+}
+
+[data-theme="dark"] .pulse-news-card:hover {
+  background: #1D263B !important;
+  border-color: #384A6E !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4) !important;
+}
+
+[data-theme="dark"] .pulse-card-media-wrap {
+  background-color: #141C2C !important;
+}
+
+[data-theme="dark"] .pulse-card-bookmark-btn {
+  background: rgba(20, 28, 44, 0.75) !important;
+  border-color: rgba(255, 255, 255, 0.15) !important;
+  color: #F1F5F9 !important;
+}
+
+[data-theme="dark"] .pulse-card-bookmark-btn:hover {
+  background: rgba(20, 28, 44, 0.95) !important;
+  color: #FFFFFF !important;
+}
+
+[data-theme="dark"] .pulse-card-bookmark-btn.saved {
+  background: #C4005D !important;
+  border-color: #C4005D !important;
+  color: #FFFFFF !important;
+}
+
+[data-theme="dark"] .pulse-card-title {
+  color: #F1F5F9 !important;
+}
+
+[data-theme="dark"] .pulse-news-card:hover .pulse-card-title {
+  color: #FF6B9D !important;
+}
+
+[data-theme="dark"] .pulse-card-summary {
+  color: #94A3B8 !important;
+}
+
+[data-theme="dark"] .pulse-card-footer {
+  border-top-color: #26334D !important;
+}
+
+[data-theme="dark"] .pulse-card-pub-name {
+  color: #CBD5E1 !important;
+}
+
+[data-theme="dark"] .pulse-card-pub-badge {
+  background: #26334D !important;
+  color: #F1F5F9 !important;
+}
+
+[data-theme="dark"] .pulse-card-dot {
+  color: #64748B !important;
+}
+
+[data-theme="dark"] .pulse-card-time {
+  color: #94A3B8 !important;
+}
+
+[data-theme="dark"] .pulse-card-discussion-count {
+  color: #94A3B8 !important;
+}
+
+[data-theme="dark"] .pulse-card-msg-icon {
+  color: #94A3B8 !important;
+}
+
+/* 4. Trending Now Widget */
+[data-theme="dark"] .pulse-sidebar-widget {
+  background: #182032 !important;
+  border-color: #26334D !important;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25) !important;
+}
+
+[data-theme="dark"] .pulse-widget-title {
+  color: #F1F5F9 !important;
+}
+
+[data-theme="dark"] .pulse-widget-view-all {
+  color: #FF6B9D !important;
+}
+
+[data-theme="dark"] .pulse-widget-view-all:hover {
+  color: #F472B6 !important;
+}
+
+[data-theme="dark"] .pulse-trending-item:hover {
+  background: rgba(31, 41, 66, 0.4);
+  border-radius: 8px;
+}
+
+[data-theme="dark"] .pulse-trending-rank {
+  color: #F1F5F9 !important;
+}
+
+[data-theme="dark"] .pulse-trending-thumb {
+  background: #141C2C !important;
+  border-color: #26334D !important;
+}
+
+[data-theme="dark"] .pulse-trending-headline {
+  color: #F1F5F9 !important;
+}
+
+[data-theme="dark"] .pulse-trending-item:hover .pulse-trending-headline {
+  color: #FF6B9D !important;
+}
+
+[data-theme="dark"] .pulse-trending-meta {
+  color: #94A3B8 !important;
+}
+
+/* 5. Technology Spotlight Carousel Widget */
+[data-theme="dark"] .pulse-spotlight-card {
+  background: #182032 !important;
+  border-color: #26334D !important;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25) !important;
+}
+
+[data-theme="dark"] .pulse-spotlight-card:hover {
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35) !important;
+}
+
+[data-theme="dark"] .pulse-spotlight-heading {
+  color: #F1F5F9 !important;
+}
+
+[data-theme="dark"] .pulse-spotlight-badge {
+  background: rgba(190, 24, 93, 0.2) !important;
+  color: #FF6B9D !important;
+  border: 1px solid rgba(255, 107, 157, 0.3) !important;
+}
+
+[data-theme="dark"] .pulse-spotlight-title {
+  color: #F1F5F9 !important;
+}
+
+[data-theme="dark"] .pulse-spotlight-desc {
+  color: #94A3B8 !important;
+}
+
+[data-theme="dark"] .pulse-spotlight-action-btn {
+  background: #C4005D !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 2px 8px rgba(196, 0, 93, 0.3) !important;
+}
+
+[data-theme="dark"] .pulse-spotlight-action-btn:hover {
+  background: #9D174D !important;
+  box-shadow: 0 4px 12px rgba(196, 0, 93, 0.4) !important;
+}
+
+[data-theme="dark"] .pulse-spotlight-controls {
+  border-top-color: #26334D !important;
+}
+
+[data-theme="dark"] .pulse-spotlight-dot {
+  background: #334155 !important;
+}
+
+[data-theme="dark"] .pulse-spotlight-dot.active {
+  background: #FF6B9D !important;
+}
+
+[data-theme="dark"] .pulse-spotlight-nav-btn {
+  background: #141C2C !important;
+  border-color: #26334D !important;
+  color: #94A3B8 !important;
+}
+
+[data-theme="dark"] .pulse-spotlight-nav-btn:hover {
+  background: #1F2942 !important;
+  border-color: #384A6E !important;
+  color: #F1F5F9 !important;
+}
+
+/* 6. The Conversation Section */
+[data-theme="dark"] .pulse-conversation-section {
+  background: #182032 !important;
+  border-color: #26334D !important;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25) !important;
+}
+
+[data-theme="dark"] .pulse-conversation-icon-box {
+  background: #141C2C !important;
+  border-color: #26334D !important;
+}
+
+[data-theme="dark"] .pulse-conversation-icon {
+  color: #FF6B9D !important;
+}
+
+[data-theme="dark"] .pulse-conversation-title {
+  color: #F1F5F9 !important;
+}
+
+[data-theme="dark"] .pulse-conversation-subtitle {
+  color: #94A3B8 !important;
+}
+
+[data-theme="dark"] .pulse-conversation-view-all {
+  color: #FF6B9D !important;
+}
+
+[data-theme="dark"] .pulse-conversation-view-all:hover {
+  color: #F472B6 !important;
+}
+
+[data-theme="dark"] .pulse-conversation-empty-state {
+  background: #141C2C !important;
+  border-color: #26334D !important;
+}
+
+[data-theme="dark"] .pulse-conversation-empty-bubble {
+  background: #182032 !important;
+  border-color: #26334D !important;
+  color: #FF6B9D !important;
+}
+
+[data-theme="dark"] .pulse-conversation-empty-title {
+  color: #F1F5F9 !important;
+}
+
+[data-theme="dark"] .pulse-conversation-empty-desc {
+  color: #94A3B8 !important;
+}
+
+[data-theme="dark"] .pulse-take-card {
+  background: #141C2C !important;
+  border-color: #26334D !important;
+}
+
+[data-theme="dark"] .pulse-take-card:hover {
+  background: #1B2438 !important;
+  border-color: #384A6E !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3) !important;
+}
+
+[data-theme="dark"] .pulse-take-author-name {
+  color: #F1F5F9 !important;
+}
+
+[data-theme="dark"] .pulse-take-dot {
+  color: #64748B !important;
+}
+
+[data-theme="dark"] .pulse-take-time {
+  color: #94A3B8 !important;
+}
+
+[data-theme="dark"] .pulse-take-text {
+  color: #CBD5E1 !important;
+}
+
+[data-theme="dark"] .pulse-take-actions {
+  border-top-color: #26334D !important;
+}
+
+[data-theme="dark"] .pulse-take-action-btn {
+  color: #94A3B8 !important;
+}
+
+[data-theme="dark"] .pulse-take-action-btn:hover {
+  color: #FF6B9D !important;
+}
+
+[data-theme="dark"] .pulse-take-action-btn.liked {
+  color: #FF6B9D !important;
+}
+
+/* 7. Community CTA Card */
+[data-theme="dark"] .pulse-community-cta-card {
+  background: #182032 !important;
+  border-color: #26334D !important;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25) !important;
+}
+
+[data-theme="dark"] .pulse-community-cta-card:hover {
+  border-color: #384A6E !important;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3) !important;
+}
+
+[data-theme="dark"] .pulse-community-icon-circle {
+  background: #BE185D !important;
+  color: #FFFFFF !important;
+}
+
+[data-theme="dark"] .pulse-community-title {
+  color: #F1F5F9 !important;
+}
+
+[data-theme="dark"] .pulse-community-desc {
+  color: #94A3B8 !important;
+}
+
+[data-theme="dark"] .pulse-community-join-btn {
+  background: linear-gradient(135deg, #BE185D 0%, #9F1239 100%) !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 4px 14px rgba(190, 24, 93, 0.35) !important;
+}
+
+/* 8. Latest Stories Section & Pagination */
+[data-theme="dark"] .pulse-latest-title {
+  color: #F1F5F9 !important;
+}
+
+[data-theme="dark"] .pulse-sort-scope-caption {
+  color: #94A3B8 !important;
+}
+
+[data-theme="dark"] .pulse-sort-pill {
+  background: #182032 !important;
+  border-color: #26334D !important;
+  color: #94A3B8 !important;
+}
+
+[data-theme="dark"] .pulse-sort-pill:hover {
+  background: #1F2942 !important;
+  border-color: #384A6E !important;
+  color: #F1F5F9 !important;
+}
+
+[data-theme="dark"] .pulse-sort-pill.active {
+  background: #C4005D !important;
+  border-color: #C4005D !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 2px 6px rgba(196, 0, 93, 0.35) !important;
+}
+
+[data-theme="dark"] .pulse-filter-drawer {
+  background: #141C2C !important;
+  border-color: #26334D !important;
+  color: #FF6B9D !important;
+}
+
+[data-theme="dark"] .pulse-empty-state {
+  background: #182032 !important;
+  border-color: #26334D !important;
+}
+
+[data-theme="dark"] .pulse-empty-icon {
+  color: #94A3B8 !important;
+}
+
+[data-theme="dark"] .pulse-empty-title {
+  color: #F1F5F9 !important;
+}
+
+[data-theme="dark"] .pulse-empty-desc {
+  color: #94A3B8 !important;
+}
+
+[data-theme="dark"] .pulse-pagination-btn {
+  background: #182032 !important;
+  border-color: #26334D !important;
+  color: #94A3B8 !important;
+}
+
+[data-theme="dark"] .pulse-pagination-btn:hover:not(:disabled) {
+  background: #1F2942 !important;
+  border-color: #384A6E !important;
+  color: #F1F5F9 !important;
+}
+
+[data-theme="dark"] .pulse-pagination-info {
+  color: #94A3B8 !important;
+}
+
+/* 9. Article Detail Page & Discussion Panel */
+[data-theme="dark"] .pulse-article-container {
+  background: #182032 !important;
+  border-color: #26334D !important;
+  color: #F1F5F9 !important;
+  box-shadow: 0 3px 16px rgba(0, 0, 0, 0.25) !important;
+}
+
+/* Article Left Column: Breadcrumbs & Badges */
+[data-theme="dark"] .pulse-breadcrumb-link {
+  color: #94A3B8 !important;
+}
+
+[data-theme="dark"] .pulse-breadcrumb-link:hover {
+  color: #FF6B9D !important;
+}
+
+[data-theme="dark"] .pulse-breadcrumb-sep {
+  color: #64748B !important;
+}
+
+[data-theme="dark"] .pulse-breadcrumb-current {
+  color: #F1F5F9 !important;
+}
+
+[data-theme="dark"] .pulse-article-category-badge {
+  background: rgba(190, 24, 93, 0.2) !important;
+  color: #FF6B9D !important;
+  border-color: rgba(255, 107, 157, 0.3) !important;
+}
+
+/* Article Left Column: Headline, Summary & Metadata */
+[data-theme="dark"] .pulse-article-headline {
+  color: #F1F5F9 !important;
+}
+
+[data-theme="dark"] .pulse-article-summary {
+  color: #94A3B8 !important;
+}
+
+[data-theme="dark"] .pulse-article-meta-bar {
+  border-top-color: #26334D !important;
+}
+
+[data-theme="dark"] .pulse-publisher-name {
+  color: #F1F5F9 !important;
+}
+
+[data-theme="dark"] .pulse-publisher-meta-row {
+  color: #94A3B8 !important;
+}
+
+[data-theme="dark"] .pulse-meta-dot {
+  color: #64748B !important;
+}
+
+[data-theme="dark"] .pulse-action-btn {
+  background: #141C2C !important;
+  border-color: #26334D !important;
+  color: #F1F5F9 !important;
+}
+
+[data-theme="dark"] .pulse-action-btn:hover {
+  background: #1F2942 !important;
+  border-color: #384A6E !important;
+  color: #FFFFFF !important;
+}
+
+[data-theme="dark"] .pulse-action-btn.saved {
+  background: rgba(190, 24, 93, 0.25) !important;
+  border-color: #BE185D !important;
+  color: #FF6B9D !important;
+}
+
+[data-theme="dark"] .pulse-discussions-indicator {
+  color: #94A3B8 !important;
+}
+
+/* Article Editorial Body */
+[data-theme="dark"] .pulse-article-p {
+  color: #CBD5E1 !important;
+}
+
+[data-theme="dark"] .pulse-article-pullquote-box {
+  background: #141C2C !important;
+  border-color: #26334D !important;
+  border-left: 3.5px solid #E11D48 !important;
+}
+
+[data-theme="dark"] .pulse-pullquote-text {
+  color: #F1F5F9 !important;
+}
+
+[data-theme="dark"] .pulse-pullquote-author {
+  color: #FF6B9D !important;
+}
+
+[data-theme="dark"] .pulse-article-readmore-btn {
+  color: #FF6B9D !important;
+}
+
+[data-theme="dark"] .pulse-article-source-link-row {
+  border-top-color: #26334D !important;
+}
+
+[data-theme="dark"] .pulse-article-source-external-link {
+  color: #FF6B9D !important;
+}
+
+/* ── RIGHT DISCUSSION PANEL ── */
+[data-theme="dark"] .pulse-article-discussion-panel {
+  background: #182032 !important;
+  border-color: #26334D !important;
+  box-shadow: 0 3px 16px rgba(0, 0, 0, 0.3) !important;
+}
+
+/* Discussion Header */
+[data-theme="dark"] .pulse-discussion-panel-header {
+  background: #182032 !important;
+  border-bottom: 1px solid #26334D !important;
+}
+
+[data-theme="dark"] .pulse-discussion-header-title {
+  color: #F1F5F9 !important;
+}
+
+[data-theme="dark"] .pulse-identity-pill {
+  background: #141C2C !important;
+  border-color: #26334D !important;
+  color: #F1F5F9 !important;
+}
+
+[data-theme="dark"] .pulse-identity-pill:hover {
+  background: #1F2942 !important;
+  border-color: #384A6E !important;
+}
+
+[data-theme="dark"] .pulse-identity-user-icon {
+  color: #94A3B8 !important;
+}
+
+[data-theme="dark"] .pulse-identity-chevron {
+  color: #94A3B8 !important;
+}
+
+[data-theme="dark"] .pulse-identity-menu {
+  background: #182032 !important;
+  border-color: #26334D !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45) !important;
+}
+
+[data-theme="dark"] .pulse-identity-option {
+  color: #F1F5F9 !important;
+}
+
+[data-theme="dark"] .pulse-identity-option:hover {
+  background: #1F2942 !important;
+}
+
+[data-theme="dark"] .pulse-identity-option.active {
+  background: rgba(190, 24, 93, 0.2) !important;
+  color: #FF6B9D !important;
+}
+
+[data-theme="dark"] .pulse-opt-name {
+  color: #F1F5F9 !important;
+}
+
+[data-theme="dark"] .pulse-opt-sub {
+  color: #94A3B8 !important;
+}
+
+/* Discussion Top Comments Bar & Sorting Dropdown */
+[data-theme="dark"] .pulse-discussion-sort-bar {
+  background: #182032 !important;
+  border-bottom: 1px solid #26334D !important;
+}
+
+[data-theme="dark"] .pulse-discussion-heading {
+  color: #F1F5F9 !important;
+}
+
+[data-theme="dark"] .pulse-sort-trigger-btn {
+  color: #94A3B8 !important;
+}
+
+[data-theme="dark"] .pulse-sort-trigger-btn:hover {
+  color: #F1F5F9 !important;
+}
+
+[data-theme="dark"] .pulse-sort-menu {
+  background: #182032 !important;
+  border-color: #26334D !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45) !important;
+}
+
+[data-theme="dark"] .pulse-sort-option {
+  color: #94A3B8 !important;
+}
+
+[data-theme="dark"] .pulse-sort-option:hover {
+  background: #1F2942 !important;
+  color: #F1F5F9 !important;
+}
+
+[data-theme="dark"] .pulse-sort-option.active {
+  background: rgba(190, 24, 93, 0.2) !important;
+  color: #FF6B9D !important;
+  font-weight: 700 !important;
+}
+
+/* Discussion Comments Stream */
+[data-theme="dark"] .pulse-discussion-comments-list {
+  background: #182032 !important;
+}
+
+[data-theme="dark"] .pulse-comments-loading-state {
+  color: #94A3B8 !important;
+}
+
+[data-theme="dark"] .pulse-empty-text {
+  color: #94A3B8 !important;
+}
+
+[data-theme="dark"] .pulse-comment-username {
+  color: #F1F5F9 !important;
+}
+
+[data-theme="dark"] .pulse-comment-time {
+  color: #94A3B8 !important;
+}
+
+[data-theme="dark"] .pulse-comment-text-body {
+  color: #E2E8F0 !important;
+}
+
+[data-theme="dark"] .pulse-comment-p {
+  color: #E2E8F0 !important;
+}
+
+[data-theme="dark"] .pulse-read-more-btn {
+  color: #FF6B9D !important;
+}
+
+[data-theme="dark"] .pulse-comment-more-btn {
+  color: #94A3B8 !important;
+}
+
+[data-theme="dark"] .pulse-comment-more-btn:hover {
+  color: #F1F5F9 !important;
+  background: #1F2942 !important;
+}
+
+[data-theme="dark"] .pulse-comment-context-menu {
+  background: #182032 !important;
+  border-color: #26334D !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45) !important;
+}
+
+[data-theme="dark"] .pulse-context-item {
+  color: #CBD5E1 !important;
+}
+
+[data-theme="dark"] .pulse-context-item:hover {
+  background: #1F2942 !important;
+  color: #F1F5F9 !important;
+}
+
+[data-theme="dark"] .pulse-context-item.danger {
+  color: #FB7185 !important;
+}
+
+[data-theme="dark"] .pulse-context-item.danger:hover {
+  background: rgba(225, 29, 72, 0.15) !important;
+  color: #FF6B9D !important;
+}
+
+[data-theme="dark"] .pulse-comment-image-attachment {
+  border-color: #26334D !important;
+  background: #141C2C !important;
+}
+
+[data-theme="dark"] .pulse-comment-actions-row {
+  color: #94A3B8 !important;
+}
+
+[data-theme="dark"] .pulse-comment-action-btn {
+  color: #94A3B8 !important;
+}
+
+[data-theme="dark"] .pulse-comment-action-btn:hover {
+  color: #F1F5F9 !important;
+}
+
+[data-theme="dark"] .pulse-comment-action-btn.liked {
+  color: #FB7185 !important;
+}
+
+/* Nested Replies Thread */
+[data-theme="dark"] .pulse-nested-replies-thread {
+  border-left-color: #26334D !important;
+}
+
+[data-theme="dark"] .pulse-toggle-replies-btn {
+  color: #FF6B9D !important;
+}
+
+[data-theme="dark"] .pulse-toggle-replies-btn:hover {
+  color: #F472B6 !important;
+}
+
+[data-theme="dark"] .pulse-reply-row .pulse-comment-username {
+  color: #F1F5F9 !important;
+}
+
+[data-theme="dark"] .pulse-reply-row .pulse-comment-time {
+  color: #94A3B8 !important;
+}
+
+[data-theme="dark"] .pulse-reply-row .pulse-comment-p {
+  color: #E2E8F0 !important;
+}
+
+/* Inline Edit Composer */
+[data-theme="dark"] .pulse-inline-edit-textarea {
+  background: #141C2C !important;
+  border-color: #26334D !important;
+  color: #F1F5F9 !important;
+}
+
+[data-theme="dark"] .pulse-inline-edit-textarea:focus {
+  border-color: #E11D48 !important;
+  box-shadow: 0 0 0 2px rgba(225, 29, 72, 0.25) !important;
+}
+
+[data-theme="dark"] .pulse-inline-edit-count {
+  color: #94A3B8 !important;
+}
+
+[data-theme="dark"] .pulse-inline-edit-cancel-btn {
+  background: #141C2C !important;
+  border-color: #26334D !important;
+  color: #94A3B8 !important;
+}
+
+[data-theme="dark"] .pulse-inline-edit-cancel-btn:hover:not(:disabled) {
+  background: #1F2942 !important;
+  color: #F1F5F9 !important;
+}
+
+/* Delete Modal in Dark Mode */
+[data-theme="dark"] .pulse-delete-modal-box {
+  background: #182032 !important;
+  border-color: #26334D !important;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5) !important;
+}
+
+[data-theme="dark"] .pulse-delete-modal-title {
+  color: #F1F5F9 !important;
+}
+
+[data-theme="dark"] .pulse-delete-modal-body {
+  color: #94A3B8 !important;
+}
+
+[data-theme="dark"] .pulse-delete-modal-cancel-btn {
+  background: #141C2C !important;
+  border-color: #26334D !important;
+  color: #94A3B8 !important;
+}
+
+[data-theme="dark"] .pulse-delete-modal-cancel-btn:hover:not(:disabled) {
+  background: #1F2942 !important;
+  color: #F1F5F9 !important;
+}
+
+/* ── 4. PERMANENTLY ANCHORED BOTTOM COMPOSER ── */
+[data-theme="dark"] .pulse-discussion-bottom-composer {
+  background: #182032 !important;
+  border-top: 1px solid #26334D !important;
+}
+
+[data-theme="dark"] .pulse-composer-reply-strip {
+  background: #141C2C !important;
+  border-color: #26334D !important;
+}
+
+[data-theme="dark"] .pulse-composer-reply-info {
+  color: #FF6B9D !important;
+}
+
+[data-theme="dark"] .pulse-reply-strip-cancel-btn {
+  color: #94A3B8 !important;
+}
+
+[data-theme="dark"] .pulse-reply-strip-cancel-btn:hover {
+  background: #1F2942 !important;
+  color: #F1F5F9 !important;
+}
+
+[data-theme="dark"] .pulse-voice-listening-banner {
+  background: #141C2C !important;
+  border-color: #26334D !important;
+  color: #FF6B9D !important;
+}
+
+[data-theme="dark"] .pulse-composer-user-avatar {
+  border-color: #26334D !important;
+}
+
+[data-theme="dark"] .pulse-composer-textarea {
+  color: #F1F5F9 !important;
+  background: transparent !important;
+}
+
+[data-theme="dark"] .pulse-composer-textarea::placeholder {
+  color: #64748B !important;
+}
+
+[data-theme="dark"] .pulse-composer-attached-preview {
+  background: #141C2C !important;
+  border-color: #26334D !important;
+}
+
+[data-theme="dark"] .pulse-tool-icon-btn {
+  color: #94A3B8 !important;
+}
+
+[data-theme="dark"] .pulse-tool-icon-btn:hover:not(:disabled) {
+  color: #F1F5F9 !important;
+  background: #1F2942 !important;
+}
+
+[data-theme="dark"] .pulse-voice-lang-picker {
+  background: #141C2C !important;
+  border: 1px solid #26334D !important;
+}
+
+[data-theme="dark"] .pulse-voice-lang-btn {
+  color: #94A3B8 !important;
+}
+
+[data-theme="dark"] .pulse-voice-lang-btn:hover {
+  color: #F1F5F9 !important;
+}
+
+[data-theme="dark"] .pulse-voice-lang-btn.active {
+  background: #182032 !important;
+  color: #FF6B9D !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3) !important;
+}
+
+[data-theme="dark"] .pulse-mood-popover-menu {
+  background: #182032 !important;
+  border-color: #26334D !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45) !important;
+}
+
+[data-theme="dark"] .pulse-mood-option-btn {
+  color: #CBD5E1 !important;
+}
+
+[data-theme="dark"] .pulse-mood-option-btn:hover {
+  background: #1F2942 !important;
+  color: #FF6B9D !important;
+}
+
+[data-theme="dark"] .pulse-composer-char-count {
+  color: #64748B !important;
+}
+
+[data-theme="dark"] .pulse-composer-post-btn {
+  background: #E11D48 !important;
+  color: #FFFFFF !important;
+}
+
+[data-theme="dark"] .pulse-composer-post-btn:hover:not(:disabled) {
+  background: #BE123C !important;
+}
+
+[data-theme="dark"] .pulse-details-loading-state,
+[data-theme="dark"] .pulse-details-error-state {
+  background: #182032 !important;
+  border-color: #26334D !important;
+  color: #F1F5F9 !important;
+}
+
+[data-theme="dark"] .pulse-explore-card {
+  background: #182032 !important;
+  border-color: #26334D !important;
+  color: #F1F5F9 !important;
+}
+
+[data-theme="dark"] .pulse-explore-card:hover {
+  background: #1F2942 !important;
+  border-color: #384A6E !important;
+}
+
+/* Mobile Drawer */
+[data-theme="dark"] .pulse-mobile-discussion-drawer-content {
+  background: #182032 !important;
+  border-top: 1px solid #26334D !important;
+}
+
+[data-theme="dark"] .pulse-mobile-drawer-handle-bar {
+  background: #182032 !important;
+  border-bottom: 1px solid #26334D !important;
+}
+
+[data-theme="dark"] .pulse-mobile-drawer-handle {
+  background: #334155 !important;
+}
+
+[data-theme="dark"] .pulse-mobile-drawer-close-btn {
+  color: #94A3B8 !important;
+}
+
+
+
+
 
 

@@ -10,6 +10,7 @@
 @import './topic-discussion.css';
 @import './create-topic-modal.css';
 @import './settings.css';
+@import './auth.css';
 
 html {
   scroll-behavior: smooth;

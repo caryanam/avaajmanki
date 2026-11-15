@@ -157,3 +157,28 @@
   border-left: 1px solid var(--border-light, #E2D7D7);
 }
 
+/* ==========================================================================
+   DARK THEME SPECIFIC OVERRIDES FOR LAYOUT
+   ========================================================================== */
+[data-theme="dark"] .app-container {
+  background: #0E131F !important;
+}
+
+[data-theme="dark"] .mka-card {
+  background: var(--pure-white, #182032);
+  border-color: var(--border-light, #26334D);
+  color: var(--eclipse, #F1F5F9);
+}
+
+[data-theme="dark"] .mka-panel {
+  background: var(--soft-white, #141C2C);
+  border-color: var(--border-light, #26334D);
+  color: var(--eclipse, #F1F5F9);
+}
+
+[data-theme="dark"] nav.mobile-only {
+  background-color: #141C2C !important;
+  border-top-color: #26334D !important;
+}
+
+
