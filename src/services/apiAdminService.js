@@ -1,5 +1,6 @@
 import { apiClient } from './apiClient.js';
 import { mockReportService } from './mockReportService.js';
+import { IS_MOCK_ENABLED } from '../config/env.js';
 
 export const WARNING_LEVELS = ['FIRST', 'SECOND', 'FINAL'];
 
@@ -11,7 +12,7 @@ export const apiAdminService = {
       return response.data;
     } catch (err) {
       if (err.response?.data) throw err.response.data;
-      if (err.isNetworkError || !err.response) {
+      if (IS_MOCK_ENABLED && (err.isNetworkError || !err.response)) {
         const stats = mockReportService.getModerationStats();
         return { success: true, data: stats };
       }
@@ -96,7 +97,7 @@ export const apiAdminService = {
       return response.data;
     } catch (err) {
       if (err.response?.data) throw err.response.data;
-      if (err.isNetworkError || !err.response) {
+      if (IS_MOCK_ENABLED && (err.isNetworkError || !err.response)) {
         const reports = mockReportService.getReports();
         return {
           success: true,
@@ -131,7 +132,7 @@ export const apiAdminService = {
       return response.data;
     } catch (err) {
       if (err.response?.data) throw err.response.data;
-      if (err.isNetworkError || !err.response) {
+      if (IS_MOCK_ENABLED && (err.isNetworkError || !err.response)) {
         mockReportService.resolveReport(id);
         return { success: true, message: 'Report resolved.' };
       }
@@ -146,7 +147,7 @@ export const apiAdminService = {
       return response.data;
     } catch (err) {
       if (err.response?.data) throw err.response.data;
-      if (err.isNetworkError || !err.response) {
+      if (IS_MOCK_ENABLED && (err.isNetworkError || !err.response)) {
         mockReportService.dismissReport(id);
         return { success: true, message: 'Report rejected.' };
       }

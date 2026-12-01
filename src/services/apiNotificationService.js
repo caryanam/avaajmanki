@@ -1,15 +1,17 @@
 import { apiClient } from './apiClient.js';
 import { mockNotificationService } from './mockNotificationService.js';
+import { IS_MOCK_ENABLED, isMockAuthToken } from '../config/env.js';
 
 const isMockMode = () => {
-  const token = localStorage.getItem('auth_token');
-  return !token || token.startsWith('mock') || token === 'mock_token';
+  if (!IS_MOCK_ENABLED) return false;
+  const token = typeof localStorage !== 'undefined' ? localStorage.getItem('auth_token') : null;
+  return !token || isMockAuthToken(token);
 };
 
 export const apiNotificationService = {
   // GET /api/notifications?page=0&size=20
   async getNotifications(params = {}) {
-    const userStr = localStorage.getItem('auth_user');
+    const userStr = typeof localStorage !== 'undefined' ? localStorage.getItem('auth_user') : null;
     let userHandle = null;
     if (userStr) {
       try {
@@ -42,18 +44,22 @@ export const apiNotificationService = {
       });
       return response.data;
     } catch (err) {
-      console.warn('[Notifications] Backend 500 notice, fallback to local storage:', err);
-      const mockNotifs = mockNotificationService.getUserNotifications(userHandle);
-      return {
-        success: true,
-        data: {
-          content: mockNotifs,
-          totalElements: mockNotifs.length,
-          totalPages: 1,
-          number: 0,
-          size: mockNotifs.length,
-        },
-      };
+      if (IS_MOCK_ENABLED && (err.isNetworkError || !err.response)) {
+        console.warn('[Notifications] Backend offline, fallback to local mock storage:', err);
+        const mockNotifs = mockNotificationService.getUserNotifications(userHandle);
+        return {
+          success: true,
+          data: {
+            content: mockNotifs,
+            totalElements: mockNotifs.length,
+            totalPages: 1,
+            number: 0,
+            size: mockNotifs.length,
+          },
+        };
+      }
+      if (err.response?.data) throw err.response.data;
+      throw err;
     }
   },
 
@@ -68,8 +74,12 @@ export const apiNotificationService = {
       const response = await apiClient.get('/api/notifications/unread-count');
       return response.data;
     } catch (err) {
-      const count = mockNotificationService.getUnreadCount();
-      return { success: true, data: count };
+      if (IS_MOCK_ENABLED && (err.isNetworkError || !err.response)) {
+        const count = mockNotificationService.getUnreadCount();
+        return { success: true, data: count };
+      }
+      if (err.response?.data) throw err.response.data;
+      throw err;
     }
   },
 
@@ -84,8 +94,12 @@ export const apiNotificationService = {
       const response = await apiClient.put(`/api/notifications/${id}/read`);
       return response.data;
     } catch (err) {
-      mockNotificationService.markAsRead(id);
-      return { success: true, message: 'Notification marked as read.' };
+      if (IS_MOCK_ENABLED && (err.isNetworkError || !err.response)) {
+        mockNotificationService.markAsRead(id);
+        return { success: true, message: 'Notification marked as read.' };
+      }
+      if (err.response?.data) throw err.response.data;
+      throw err;
     }
   },
 
@@ -100,8 +114,12 @@ export const apiNotificationService = {
       const response = await apiClient.put('/api/notifications/read-all');
       return response.data;
     } catch (err) {
-      mockNotificationService.markAllAsRead();
-      return { success: true, message: 'All notifications marked as read.' };
+      if (IS_MOCK_ENABLED && (err.isNetworkError || !err.response)) {
+        mockNotificationService.markAllAsRead();
+        return { success: true, message: 'All notifications marked as read.' };
+      }
+      if (err.response?.data) throw err.response.data;
+      throw err;
     }
   },
 
@@ -116,8 +134,12 @@ export const apiNotificationService = {
       const response = await apiClient.delete(`/api/notifications/${id}`);
       return response.data;
     } catch (err) {
-      mockNotificationService.deleteNotification(id);
-      return { success: true, message: 'Notification deleted.' };
+      if (IS_MOCK_ENABLED && (err.isNetworkError || !err.response)) {
+        mockNotificationService.deleteNotification(id);
+        return { success: true, message: 'Notification deleted.' };
+      }
+      if (err.response?.data) throw err.response.data;
+      throw err;
     }
   },
 };

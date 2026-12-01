@@ -1,4 +1,5 @@
 import { apiClient } from './apiClient.js';
+import { IS_MOCK_ENABLED } from '../config/env.js';
 
 export const apiTopicService = {
   async getParentTopics() {
@@ -6,11 +7,18 @@ export const apiTopicService = {
     try {
       const response = await apiClient.get('/api/topics/parents', { timeout: 10000 });
       const topics = response.data?.data;
-      if (!Array.isArray(topics) || topics.length === 0) return fallback;
+      if (!Array.isArray(topics)) {
+        return IS_MOCK_ENABLED ? fallback : [];
+      }
+      if (topics.length === 0) return [];
       return [...topics.filter((topic) => topic !== 'GENERAL'), 'GENERAL'];
     } catch (err) {
-      console.warn('[apiTopicService] parent topic fallback:', err?.message || err);
-      return fallback;
+      if (IS_MOCK_ENABLED && (err.isNetworkError || !err.response)) {
+        console.warn('[apiTopicService] parent topic fallback:', err?.message || err);
+        return fallback;
+      }
+      if (err.response?.data) throw err.response.data;
+      throw err;
     }
   },
 
@@ -44,8 +52,8 @@ export const apiTopicService = {
       const data = response.data?.data || response.data || [];
       return Array.isArray(data) ? data : (data.content || []);
     } catch (err) {
-      console.warn('[apiTopicService] getMyTopics error:', err?.message || err);
-      return [];
+      if (err.response?.data) throw err.response.data;
+      throw err;
     }
   },
 

@@ -200,14 +200,22 @@ export function NotificationProvider({ children }) {
   }, [currentUser?.id, refreshNotifications, addToast, getUserNotifPrefs]);
 
   const markAsRead = async (id) => {
-    await apiNotificationService.markAsRead(id);
-    await refreshNotifications();
+    try {
+      await apiNotificationService.markAsRead(id);
+      await refreshNotifications();
+    } catch (err) {
+      addToast(err?.message || 'Failed to mark notification as read.', 'error');
+    }
   };
 
   const markAllAsRead = async () => {
     if (!currentUser) return;
-    await apiNotificationService.markAllAsRead();
-    await refreshNotifications();
+    try {
+      await apiNotificationService.markAllAsRead();
+      await refreshNotifications();
+    } catch (err) {
+      addToast(err?.message || 'Failed to mark notifications as read.', 'error');
+    }
   };
 
   const deleteNotification = async (id) => {
@@ -219,6 +227,8 @@ export function NotificationProvider({ children }) {
       await apiNotificationService.deleteNotification(id);
     } catch (e) {
       console.warn('Notice deleting notification from backend:', e);
+      addToast(e?.message || 'Failed to delete notification.', 'error');
+      await refreshNotifications();
     }
   };
 

@@ -1,8 +1,10 @@
 import React, { createContext, useContext, useState, useCallback } from 'react';
 import { apiCommentService } from '../services/apiCommentService.js';
+import { mockNotificationService } from '../services/mockNotificationService.js';
 import { mapComment } from '../services/apiMappers.js';
 import { useAuth } from './AuthContext.jsx';
 import { useToast } from './ToastContext.jsx';
+import { IS_MOCK_ENABLED } from '../config/env.js';
 
 const CommentContext = createContext(null);
 
@@ -78,15 +80,14 @@ export function CommentProvider({ children }) {
 
       // Comments state updated directly without triggering posts API
 
-      // Notify post author if commenting on someone else's post
-      if (postAuthorUsername && currentUser.username) {
+      // Notify post author in local mock mode only (production uses backend notifications)
+      if (IS_MOCK_ENABLED && postAuthorUsername && currentUser.username) {
         const actorHandle = currentUser.username.trim().replace(/\s+/g, '');
         const cleanActor = actorHandle.startsWith('@') ? actorHandle : `@${actorHandle}`;
         const cleanAuthor = postAuthorUsername.trim().replace(/\s+/g, '').replace('@', '');
         
         if (cleanAuthor.toLowerCase() !== cleanActor.replace('@', '').toLowerCase()) {
           try {
-            const { mockNotificationService } = await import('../services/mockNotificationService.js');
             mockNotificationService.addNotification({
               userId: cleanAuthor,
               type: 'COMMENT',
@@ -168,14 +169,13 @@ export function CommentProvider({ children }) {
         return { ...prev, [postId]: updated };
       });
 
-      if (commentAuthorUsername && currentUser.username) {
+      if (IS_MOCK_ENABLED && commentAuthorUsername && currentUser.username) {
         const actorHandle = currentUser.username.trim().replace(/\s+/g, '');
         const cleanActor = actorHandle.startsWith('@') ? actorHandle : `@${actorHandle}`;
         const cleanAuthor = commentAuthorUsername.trim().replace(/\s+/g, '').replace('@', '');
 
         if (cleanAuthor.toLowerCase() !== cleanActor.replace('@', '').toLowerCase()) {
           try {
-            const { mockNotificationService } = await import('../services/mockNotificationService.js');
             mockNotificationService.addNotification({
               userId: cleanAuthor,
               type: 'REPLY',

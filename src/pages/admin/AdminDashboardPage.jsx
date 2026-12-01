@@ -26,6 +26,8 @@ export function AdminDashboardPage({ onNavigate }) {
 
       if (dashRes.status === 'fulfilled' && dashRes.value) {
         setStats(dashRes.value.data || dashRes.value);
+      } else if (dashRes.status === 'rejected') {
+        setError('Unable to load full intelligence data. Please retry.');
       }
 
       if (blockedRes.status === 'fulfilled' && blockedRes.value) {

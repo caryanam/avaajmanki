@@ -3,10 +3,12 @@ import { mockPostService } from './mockPostService.js';
 import { mockAuthService } from './mockAuthService.js';
 import { toBackendTopic, toBackendPostType } from '../utils/enumMappers.js';
 import { normalizeReactionType } from '../utils/normalizeReaction.js';
+import { IS_MOCK_ENABLED, isMockAuthToken } from '../config/env.js';
 
 const isMockMode = () => {
-  const token = localStorage.getItem('auth_token');
-  return Boolean(token && (token.startsWith('mock') || token === 'mock_token'));
+  if (!IS_MOCK_ENABLED) return false;
+  const token = typeof localStorage !== 'undefined' ? localStorage.getItem('auth_token') : null;
+  return isMockAuthToken(token);
 };
 
 export const apiPostService = {
@@ -74,7 +76,10 @@ export const apiPostService = {
 
   // GET /api/posts/{id}
   async getPostById(id) {
-    if (!id || String(id).startsWith('post_') || isMockMode()) {
+    if (!id) {
+      throw new Error('Post ID is required.');
+    }
+    if (isMockMode() || (IS_MOCK_ENABLED && String(id).startsWith('post_'))) {
       const post = mockPostService.getPostById(id);
       return { success: true, data: post };
     }
@@ -191,7 +196,7 @@ export const apiPostService = {
       return response.data;
     } catch (err) {
       if (err.response?.data) throw err.response.data;
-      return { success: true };
+      throw err;
     }
   },
 
@@ -202,7 +207,7 @@ export const apiPostService = {
       return response.data;
     } catch (err) {
       if (err.response?.data) throw err.response.data;
-      return { success: true };
+      throw err;
     }
   },
 
@@ -213,7 +218,7 @@ export const apiPostService = {
       return response.data;
     } catch (err) {
       if (err.response?.data) throw err.response.data;
-      return { success: true, data: { content: [] } };
+      throw err;
     }
   },
 
@@ -224,7 +229,7 @@ export const apiPostService = {
       return response.data;
     } catch (err) {
       if (err.response?.data) throw err.response.data;
-      return { success: true, data: { content: [] } };
+      throw err;
     }
   },
 
@@ -235,7 +240,7 @@ export const apiPostService = {
       return response.data;
     } catch (err) {
       if (err.response?.data) throw err.response.data;
-      return { success: true, data: { content: [] } };
+      throw err;
     }
   },
 
@@ -247,7 +252,7 @@ export const apiPostService = {
       return response.data;
     } catch (err) {
       if (err.response?.data) throw err.response.data;
-      return { success: true };
+      throw err;
     }
   },
 
@@ -258,7 +263,7 @@ export const apiPostService = {
       return response.data;
     } catch (err) {
       if (err.response?.data) throw err.response.data;
-      return { success: true };
+      throw err;
     }
   },
 

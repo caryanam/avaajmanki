@@ -53,6 +53,26 @@ export const ENVIRONMENT = currentEnvMode;
 export const SERVER_URL = API_BASE_URL;
 
 /**
+ * Mock fallbacks are strictly forbidden in production builds and testing mode.
+ * In local development, they must also be explicitly enabled via VITE_ENABLE_MOCK_AUTH=true.
+ */
+export const isMockFallbackEnabled = (env = metaEnv) => {
+  const safeEnv = env || {};
+  const rawMode = (safeEnv.VITE_ENVIRONMENT || '').trim().toLowerCase();
+  const mode = rawMode || (safeEnv.DEV ? ENV_MODES.LOCAL : ENV_MODES.PRODUCTION);
+  const rawMockFlag = String(safeEnv.VITE_ENABLE_MOCK_AUTH ?? safeEnv.VITE_ENABLE_MOCK_FALLBACK ?? '').trim().toLowerCase();
+  return Boolean(safeEnv.DEV) && mode === ENV_MODES.LOCAL && rawMockFlag === 'true';
+};
+
+export const IS_MOCK_ENABLED = isMockFallbackEnabled(metaEnv);
+
+export const isMockAuthToken = (token) => {
+  if (typeof token !== 'string') return false;
+  const trimmed = token.trim();
+  return Boolean(trimmed) && (trimmed.startsWith('mock') || trimmed === 'mock_token');
+};
+
+/**
  * Resolves relative media URLs against the API base selected for the current environment.
  */
 export const getMediaUrl = (url) => {

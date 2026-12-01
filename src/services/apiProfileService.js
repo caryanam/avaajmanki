@@ -1,6 +1,6 @@
 import { apiClient } from './apiClient.js';
 import { mockAuthService } from './mockAuthService.js';
-import { isTopicName } from '../utils/topicUtils.js';
+import { IS_MOCK_ENABLED, isMockAuthToken } from '../config/env.js';
 
 export const apiProfileService = {
   // GET /api/profile/me
@@ -11,8 +11,8 @@ export const apiProfileService = {
       return { success: true, data: null };
     }
 
-    const token = localStorage.getItem('auth_token');
-    const isMock = !token || token.startsWith('mock') || token === 'mock_token';
+    const token = typeof localStorage !== 'undefined' ? localStorage.getItem('auth_token') : null;
+    const isMock = IS_MOCK_ENABLED && (!token || isMockAuthToken(token));
     if (isMock) {
       const u = mockAuthService.getCurrentUser();
       const stored = u?.id ? (localStorage.getItem(`user_profile_${u.id}`) || localStorage.getItem('user_profile')) : localStorage.getItem('user_profile');
@@ -27,12 +27,18 @@ export const apiProfileService = {
       return response.data;
     } catch (err) {
       if (err.response?.status === 401) throw err;
-      const u = mockAuthService.getCurrentUser();
-      const stored = u?.id ? (localStorage.getItem(`user_profile_${u.id}`) || localStorage.getItem('user_profile')) : localStorage.getItem('user_profile');
-      if (stored) {
-        try { return { success: true, data: JSON.parse(stored) }; } catch (e) {}
+      if (IS_MOCK_ENABLED && !err.response) {
+        const u = mockAuthService.getCurrentUser();
+        const stored = u?.id ? (localStorage.getItem(`user_profile_${u.id}`) || localStorage.getItem('user_profile')) : localStorage.getItem('user_profile');
+        if (stored) {
+          try { return { success: true, data: JSON.parse(stored) }; } catch (e) {}
+        }
+        return { success: true, data: u };
       }
-      return { success: true, data: u };
+      if (!err.status && err.response?.status) {
+        err.status = err.response.status;
+      }
+      throw err;
     }
   },
 
@@ -88,11 +94,11 @@ export const apiProfileService = {
 
   // GET /api/profile/:username
   async getPublicProfile(username) {
-    const token = localStorage.getItem('auth_token');
-    const isMock = !token || token.startsWith('mock') || token === 'mock_token';
+    const token = typeof localStorage !== 'undefined' ? localStorage.getItem('auth_token') : null;
+    const isMock = IS_MOCK_ENABLED && (!token || isMockAuthToken(token));
     const cleanUsername = username ? (username.startsWith('@') ? username.slice(1) : username) : 'anonymous';
 
-    if (isMock || cleanUsername === 'anonymous') {
+    if (isMock) {
       const stored = localStorage.getItem(`user_profile_${cleanUsername}`);
       if (stored) {
         try { return { success: true, data: JSON.parse(stored) }; } catch (e) {}
@@ -109,22 +115,26 @@ export const apiProfileService = {
     }
 
     try {
-      const response = await apiClient.get(`/api/profile/${cleanUsername}`);
+      const response = await apiClient.get(`/api/profile/${encodeURIComponent(cleanUsername)}`);
       return response.data;
     } catch (err) {
-      const stored = localStorage.getItem(`user_profile_${cleanUsername}`);
-      if (stored) {
-        try { return { success: true, data: JSON.parse(stored) }; } catch (e) {}
+      if (IS_MOCK_ENABLED && !err.response) {
+        const stored = localStorage.getItem(`user_profile_${cleanUsername}`);
+        if (stored) {
+          try { return { success: true, data: JSON.parse(stored) }; } catch (e) {}
+        }
+        return {
+          success: true,
+          data: {
+            username: `@${cleanUsername}`,
+            fullName: 'Anonymous Author',
+            bio: `Anonymous author on Man Ki Aavaj`,
+            joinedDate: new Date().toISOString(),
+          },
+        };
       }
-      return {
-        success: true,
-        data: {
-          username: `@${cleanUsername}`,
-          fullName: 'Anonymous Author',
-          bio: `Anonymous author on Man Ki Aavaj`,
-          joinedDate: new Date().toISOString(),
-        },
-      };
+      if (err.response?.data) throw err.response.data;
+      throw err;
     }
   },
 
@@ -150,7 +160,7 @@ export const apiProfileService = {
       if (err.response?.data) {
         throw err.response.data;
       }
-      return { success: true, data: [] };
+      throw err;
     }
   },
 
@@ -163,7 +173,7 @@ export const apiProfileService = {
       if (err.response?.data) {
         throw err.response.data;
       }
-      return { success: true, data: [] };
+      throw err;
     }
   },
 

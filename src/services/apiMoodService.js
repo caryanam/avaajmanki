@@ -1,8 +1,10 @@
 import { apiClient } from './apiClient.js';
+import { IS_MOCK_ENABLED, isMockAuthToken } from '../config/env.js';
 
 const isMockMode = () => {
-  const token = localStorage.getItem('auth_token');
-  return Boolean(token && (token.startsWith('mock') || token === 'mock_token'));
+  if (!IS_MOCK_ENABLED) return false;
+  const token = typeof localStorage !== 'undefined' ? localStorage.getItem('auth_token') : null;
+  return isMockAuthToken(token);
 };
 
 const getMockData = () => {
@@ -57,9 +59,16 @@ export const apiMoodService = {
       if (response.data && response.data.data) {
         return response.data;
       }
-      return getMockData();
+      if (IS_MOCK_ENABLED) {
+        return getMockData();
+      }
+      throw new Error(response.data?.message || 'Unable to fetch Mood of India.');
     } catch (err) {
-      return getMockData();
+      if (IS_MOCK_ENABLED && !err.response) {
+        return getMockData();
+      }
+      if (err.response?.data) throw err.response.data;
+      throw err;
     }
   },
 
@@ -73,9 +82,16 @@ export const apiMoodService = {
       if (response.data && response.data.data) {
         return response.data;
       }
-      return setMockVote(mood);
+      if (IS_MOCK_ENABLED) {
+        return setMockVote(mood);
+      }
+      throw new Error(response.data?.message || 'Unable to submit mood vote.');
     } catch (err) {
-      return setMockVote(mood);
+      if (IS_MOCK_ENABLED && !err.response) {
+        return setMockVote(mood);
+      }
+      if (err.response?.data) throw err.response.data;
+      throw err;
     }
   },
 };

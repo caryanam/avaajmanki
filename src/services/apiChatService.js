@@ -1,14 +1,16 @@
 import { apiClient } from './apiClient.js';
 import { mockChatService } from './mockChatService.js';
 import { mockAuthService } from './mockAuthService.js';
+import { IS_MOCK_ENABLED, isMockAuthToken } from '../config/env.js';
 
 const isMockMode = () => {
-  const token = localStorage.getItem('auth_token');
-  return !token || token.startsWith('mock') || token === 'mock_token';
+  if (!IS_MOCK_ENABLED) return false;
+  const token = typeof localStorage !== 'undefined' ? localStorage.getItem('auth_token') : null;
+  return !token || isMockAuthToken(token);
 };
 
 const getCurrentUserFromAuth = () => {
-  const userStr = localStorage.getItem('auth_user');
+  const userStr = typeof localStorage !== 'undefined' ? localStorage.getItem('auth_user') : null;
   if (userStr) {
     try {
       const u = JSON.parse(userStr);
@@ -26,7 +28,7 @@ const getCurrentUserFromAuth = () => {
       }
     } catch (e) {}
   }
-  return mockAuthService.getCurrentUser();
+  return IS_MOCK_ENABLED ? mockAuthService.getCurrentUser() : null;
 };
 
 export const apiChatService = {
@@ -37,8 +39,11 @@ export const apiChatService = {
 
   // GET /api/chat/rooms/:roomId/messages
   async getMessages(roomId) {
-    if (!roomId || String(roomId).startsWith('conv_') || isMockMode()) {
+    if (isMockMode() || (IS_MOCK_ENABLED && (!roomId || String(roomId).startsWith('conv_')))) {
       return mockChatService.getMessagesByConversationId(roomId);
+    }
+    if (!roomId || String(roomId).startsWith('conv_')) {
+      return [];
     }
     try {
       const response = await apiClient.get(`/api/chat/messages/${roomId}`);

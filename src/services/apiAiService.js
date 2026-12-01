@@ -1,4 +1,5 @@
 import { apiClient } from './apiClient.js';
+import { IS_MOCK_ENABLED } from '../config/env.js';
 
 export const apiAiService = {
   // POST /api/ai/voice-to-text (multipart/form-data, fields: file, optional language)
@@ -18,7 +19,7 @@ export const apiAiService = {
       return response.data;
     } catch (err) {
       if (err.response?.data) throw err.response.data;
-      if (err.isNetworkError || !err.response) {
+      if (IS_MOCK_ENABLED && (err.isNetworkError || !err.response)) {
         console.warn('Backend AI service offline. Returning simulated voice transcription.');
         return {
           success: true,

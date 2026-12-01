@@ -1,5 +1,6 @@
 import { apiClient } from './apiClient.js';
 import { mockReportService } from './mockReportService.js';
+import { IS_MOCK_ENABLED } from '../config/env.js';
 
 export const REPORT_REASONS = [
   'HATE_SPEECH',
@@ -22,7 +23,10 @@ export const apiReportService = {
       return response.data;
     } catch (err) {
       if (err.response?.data) throw err.response.data;
-      return { success: true, data: REPORT_REASONS };
+      if (IS_MOCK_ENABLED && (err.isNetworkError || !err.response)) {
+        return { success: true, data: REPORT_REASONS };
+      }
+      throw err;
     }
   },
 
@@ -33,7 +37,7 @@ export const apiReportService = {
       return response.data;
     } catch (err) {
       if (err.response?.data) throw err.response.data;
-      if (err.isNetworkError || !err.response) {
+      if (IS_MOCK_ENABLED && (err.isNetworkError || !err.response)) {
         console.warn('Backend offline. Submitting mock report.');
         const rep = mockReportService.fileReport('POST', postId, reason, description, '@anonymous');
         return { success: true, data: rep };
@@ -49,7 +53,7 @@ export const apiReportService = {
       return response.data;
     } catch (err) {
       if (err.response?.data) throw err.response.data;
-      if (err.isNetworkError || !err.response) {
+      if (IS_MOCK_ENABLED && (err.isNetworkError || !err.response)) {
         console.warn('Backend offline. Submitting mock report.');
         const rep = mockReportService.fileReport('COMMENT', commentId, reason, description, '@anonymous');
         return { success: true, data: rep };
@@ -71,7 +75,7 @@ export const apiReportService = {
       return response.data;
     } catch (err) {
       if (err.response?.data) throw err.response.data;
-      return { success: true, data: { content: [] } };
+      throw err;
     }
   },
 };

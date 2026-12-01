@@ -109,7 +109,8 @@ export const apiUserService = {
       const response = await apiClient.post(`/api/users/hide-post/${postId}`);
       return response.data;
     } catch (err) {
-      return { success: true, message: 'Hidden locally' };
+      if (err.response?.data) throw err.response.data;
+      throw err;
     }
   },
 
@@ -119,7 +120,8 @@ export const apiUserService = {
       const response = await apiClient.delete(`/api/users/unhide-post/${postId}`);
       return response.data;
     } catch (err) {
-      return { success: true, message: 'Unhidden locally' };
+      if (err.response?.data) throw err.response.data;
+      throw err;
     }
   },
 
@@ -129,7 +131,8 @@ export const apiUserService = {
       const response = await apiClient.get('/api/users/hidden-posts');
       return response.data;
     } catch (err) {
-      return [];
+      if (err.response?.data) throw err.response.data;
+      throw err;
     }
   },
 
@@ -155,7 +158,8 @@ export const apiUserService = {
       const response = await apiClient.get('/api/users/blocked');
       return response.data;
     } catch (err) {
-      return [];
+      if (err.response?.data) throw err.response.data;
+      throw err;
     }
   },
 };

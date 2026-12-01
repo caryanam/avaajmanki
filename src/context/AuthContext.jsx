@@ -77,7 +77,11 @@ export function AuthProvider({ children }) {
               return;
             }
           } catch (e) {
-            // DB profile fetch error fallback
+            if (e?.response?.status === 401 || e?.status === 401 || !localStorage.getItem('auth_token')) {
+              setCurrentUser(null);
+              setIsAdminLoggedIn(false);
+              return;
+            }
           }
 
           const defaultHandle = user.username
@@ -94,6 +98,15 @@ export function AuthProvider({ children }) {
       }
     }
     fetchUserAndProfile();
+  }, []);
+
+  useEffect(() => {
+    const handleAuthExpired = () => {
+      setCurrentUser(null);
+      setIsAdminLoggedIn(false);
+    };
+    window.addEventListener('mka:auth-expired', handleAuthExpired);
+    return () => window.removeEventListener('mka:auth-expired', handleAuthExpired);
   }, []);
 
   const login = async (email, password, options) => {

@@ -1,5 +1,6 @@
 import { apiClient } from './apiClient.js';
 import { mockCommentService } from './mockCommentService.js';
+import { IS_MOCK_ENABLED } from '../config/env.js';
 
 export const apiCommentService = {
   async getCommentsByTopicId(topicId, params = {}) {
@@ -23,7 +24,7 @@ export const apiCommentService = {
       return response.data;
     } catch (err) {
       if (err.response?.data) throw err.response.data;
-      return { success: true, data: { content: [] } };
+      throw err;
     }
   },
 
@@ -31,43 +32,39 @@ export const apiCommentService = {
   async getCommentsByPostId(postId, params = {}) {
     const strId = String(postId || '');
     if (!postId || strId.startsWith('post_') || strId.startsWith('TOPIC_OPINION_') || (isNaN(Number(postId)) && !strId.toUpperCase().startsWith('PULSE_'))) {
-      if (strId.startsWith('TOPIC_OPINION_') || (isNaN(Number(postId)) && !strId.toUpperCase().startsWith('PULSE_'))) {
+      if (IS_MOCK_ENABLED && strId.startsWith('post_')) {
+        const mockComments = mockCommentService.getCommentsByPostId(postId);
         return {
           success: true,
           data: {
-            content: [],
-            totalElements: 0,
-            totalPages: 0,
+            content: mockComments,
+            totalElements: mockComments.length,
+            totalPages: 1,
             number: 0,
-            size: params.size || 20,
+            size: mockComments.length,
           },
         };
       }
-      const mockComments = mockCommentService.getCommentsByPostId(postId);
       return {
         success: true,
         data: {
-          content: mockComments,
-          totalElements: mockComments.length,
-          totalPages: 1,
+          content: [],
+          totalElements: 0,
+          totalPages: 0,
           number: 0,
-          size: mockComments.length,
+          size: params.size || 20,
         },
       };
     }
 
-    try {
-      const response = await apiClient.get(`/api/posts/${postId}/comments`, {
-        params: {
-          page: params.page || 0,
-          size: params.size || 20,
-          ...params,
-        },
-      });
-      return response.data;
-    } catch (err) {
-      throw err;
-    }
+    const response = await apiClient.get(`/api/posts/${postId}/comments`, {
+      params: {
+        page: params.page || 0,
+        size: params.size || 20,
+        ...params,
+      },
+    });
+    return response.data;
   },
 
   // POST /api/posts/{postId}/comments { content, originalLanguage?, imageUrl? }
@@ -95,8 +92,11 @@ export const apiCommentService = {
       return response.data;
     }
     if (!postId || strId.startsWith('post_') || strId.startsWith('discussion_') || strId.startsWith('temp_') || (isNaN(Number(postId)) && !strId.toUpperCase().startsWith('PULSE_'))) {
-      const fallback = mockCommentService.createComment(postId, payload.content, { username: '@anonymous' });
-      return { success: true, data: fallback.comment };
+      if (IS_MOCK_ENABLED) {
+        const fallback = mockCommentService.createComment(postId, payload.content, { username: '@anonymous' });
+        return { success: true, data: fallback.comment };
+      }
+      throw new Error('Cannot post comment: invalid post identifier.');
     }
 
     try {
@@ -104,8 +104,11 @@ export const apiCommentService = {
       return response.data;
     } catch (err) {
       if (err.response?.data) throw err.response.data;
-      const fallback = mockCommentService.createComment(postId, payload.content, { username: '@anonymous' });
-      return { success: true, data: fallback.comment };
+      if (IS_MOCK_ENABLED && (err.isNetworkError || !err.response)) {
+        const fallback = mockCommentService.createComment(postId, payload.content, { username: '@anonymous' });
+        return { success: true, data: fallback.comment };
+      }
+      throw err;
     }
   },
 
@@ -128,8 +131,11 @@ export const apiCommentService = {
     }
 
     if (!commentId || String(commentId).startsWith('comment_')) {
-      const fallback = mockCommentService.replyToComment(commentId, payload.content, { username: '@anonymous' });
-      return { success: true, data: fallback };
+      if (IS_MOCK_ENABLED) {
+        const fallback = mockCommentService.replyToComment(commentId, payload.content, { username: '@anonymous' });
+        return { success: true, data: fallback };
+      }
+      throw new Error('Cannot post reply: invalid comment identifier.');
     }
 
     try {
@@ -137,15 +143,21 @@ export const apiCommentService = {
       return response.data;
     } catch (err) {
       if (err.response?.data) throw err.response.data;
-      const fallback = mockCommentService.replyToComment(commentId, payload.content, { username: '@anonymous' });
-      return { success: true, data: fallback };
+      if (IS_MOCK_ENABLED && (err.isNetworkError || !err.response)) {
+        const fallback = mockCommentService.replyToComment(commentId, payload.content, { username: '@anonymous' });
+        return { success: true, data: fallback };
+      }
+      throw err;
     }
   },
 
   // PUT /api/comments/{commentId} { content }
   async updateComment(commentId, content) {
     if (!commentId || String(commentId).startsWith('comment_')) {
-      return { success: true, data: { id: commentId, content } };
+      if (IS_MOCK_ENABLED) {
+        return { success: true, data: { id: commentId, content } };
+      }
+      throw new Error('Cannot update comment: invalid comment identifier.');
     }
 
     try {
@@ -160,8 +172,11 @@ export const apiCommentService = {
   // DELETE /api/comments/{commentId}
   async deleteComment(commentId) {
     if (!commentId || String(commentId).startsWith('comment_')) {
-      mockCommentService.deleteComment(commentId);
-      return { success: true };
+      if (IS_MOCK_ENABLED) {
+        mockCommentService.deleteComment(commentId);
+        return { success: true };
+      }
+      throw new Error('Cannot delete comment: invalid comment identifier.');
     }
 
     const response = await apiClient.delete(`/api/comments/${commentId}`);
@@ -171,56 +186,64 @@ export const apiCommentService = {
   // POST /api/comments/{commentId}/like
   async likeComment(commentId) {
     if (!commentId || String(commentId).startsWith('comment_')) {
-      return { success: true };
+      if (IS_MOCK_ENABLED) return { success: true };
+      throw new Error('Cannot like comment: invalid comment identifier.');
     }
 
     try {
       const response = await apiClient.post(`/api/comments/${commentId}/like`);
       return response.data;
     } catch (err) {
-      return { success: true };
+      if (err.response?.data) throw err.response.data;
+      throw err;
     }
   },
 
   // DELETE /api/comments/{commentId}/like
   async unlikeComment(commentId) {
     if (!commentId || String(commentId).startsWith('comment_')) {
-      return { success: true };
+      if (IS_MOCK_ENABLED) return { success: true };
+      throw new Error('Cannot unlike comment: invalid comment identifier.');
     }
 
     try {
       const response = await apiClient.delete(`/api/comments/${commentId}/like`);
       return response.data;
     } catch (err) {
-      return { success: true };
+      if (err.response?.data) throw err.response.data;
+      throw err;
     }
   },
 
   // POST /api/comments/{id}/react { reactionType }
   async reactToComment(id, reactionType) {
     if (!id || String(id).startsWith('comment_')) {
-      return { success: true };
+      if (IS_MOCK_ENABLED) return { success: true };
+      throw new Error('Cannot react to comment: invalid comment identifier.');
     }
 
     try {
       const response = await apiClient.post(`/api/comments/${id}/react`, { reactionType });
       return response.data;
     } catch (err) {
-      return { success: true };
+      if (err.response?.data) throw err.response.data;
+      throw err;
     }
   },
 
   // DELETE /api/comments/{id}/react
   async unreactToComment(id) {
     if (!id || String(id).startsWith('comment_')) {
-      return { success: true };
+      if (IS_MOCK_ENABLED) return { success: true };
+      throw new Error('Cannot remove reaction: invalid comment identifier.');
     }
 
     try {
       const response = await apiClient.delete(`/api/comments/${id}/react`);
       return response.data;
     } catch (err) {
-      return { success: true };
+      if (err.response?.data) throw err.response.data;
+      throw err;
     }
   },
 };
